@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" font-family="system-ui,sans-serif" fill="#222e27">
+  <rect width="780" height="220" fill="#eeefe5"/>
+  <path d="M155 80H251M357 80H456M578 80H660M455 151H562" stroke="#315846" fill="none" stroke-width="2"/>
+  <path d="m244 74 7 6-7 6m205-12 7 6-7 6m204-12 7 6-7 6m-231 59 7 6-7 6" stroke="#315846" fill="none" stroke-width="2"/>
+  <g fill="#fffcf5" stroke="#8b9382">
+    <rect x="28" y="45" width="127" height="70"/><rect x="251" y="45" width="106" height="70"/>
+    <rect x="456" y="45" width="122" height="70"/><rect x="660" y="45" width="94" height="70"/>
+    <rect x="326" y="128" width="129" height="46"/>
+  </g>
+  <text x="50" y="86" font-size="18">Query · Keys</text><text x="279" y="86" font-size="18">Scores</text>
+  <text x="476" y="86" font-size="18">Weights p</text><text x="680" y="86" font-size="18">Output</text>
+  <text x="359" y="157" font-size="17">Values V</text>
+  <path d="M562 151H704V116" stroke="#315846" fill="none" stroke-width="2"/>
+  <text x="30" y="195" font-size="15" fill="#34443a">Scaled dot-product attention · one query</text>
+</svg>

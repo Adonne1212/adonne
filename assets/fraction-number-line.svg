@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="110" viewBox="0 0 300 110">
+  <path fill="none" stroke="#375844" stroke-width="1.6" d="M28 65h240m-240-6v12m240-12v12"/>
+  <path fill="none" stroke="#526b59" stroke-width="1.2" d="M68 65V47L48 33m40 32V47l20-14"/>
+  <circle cx="68" cy="65" r="3.8" fill="#375844"/>
+  <circle cx="88" cy="65" r="3.8" fill="#8e4637"/>
+  <g font-family="system-ui, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#213c30">
+    <text x="48" y="26">1/6</text>
+    <text x="108" y="26">1/4</text>
+    <text x="28" y="94">0</text>
+    <text x="268" y="94">1</text>
+  </g>
+</svg>

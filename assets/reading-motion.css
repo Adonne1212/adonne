@@ -1,0 +1,19 @@
+@view-transition {
+  navigation: auto;
+}
+
+:root { view-transition-name: none }
+#main { view-transition-name: reading-surface }
+::view-transition { pointer-events: none }
+
+::view-transition-group(reading-surface) { animation: none }
+::view-transition-old(reading-surface) { animation: reading-out 180ms ease-out both }
+::view-transition-new(reading-surface) { animation: reading-in 200ms ease-out both }
+
+@keyframes reading-out { to { opacity: 0 } }
+@keyframes reading-in { from { opacity: 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+  #main { view-transition-name: none }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none }
+}

@@ -1,0 +1,27 @@
+{
+  "method": "original functions, standard library, simulated clients and human responses; no network calls",
+  "python": "3.12.16",
+  "mail_commit": "603fc7a4ac6119004f43894395e504a1fefcc6c0",
+  "sdk_commit": "ea7f45dba7be31f50b16e2e728feb3c88c590b97",
+  "repeated_poll": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "same_message_runs": 2,
+    "distinct_threads": 1,
+    "strategies_requested": [
+      "rollback",
+      "rollback"
+    ],
+    "delete_calls": 0,
+    "cleanup_attribute_error_observed": true
+  },
+  "review_branches": {
+    "review_requests": 3,
+    "tool_calls_before_approval": 0,
+    "tool_calls_after_accept": 1,
+    "extra_tool_calls_on_ignore": 0,
+    "ignore_writes_preference_namespace": "triage_preferences"
+  }
+}

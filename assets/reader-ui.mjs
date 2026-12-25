@@ -1,0 +1,89 @@
+import {personal} from './personal.mjs';
+import {byId} from './catalog.mjs';
+import {get,all,status,resolveAnchor,anchorLink} from './ui.mjs';
+import {connectEvidenceReturn,preserveEvidence} from './reading-navigation.mjs';
+import {mountAnnotations} from './annotations-ui.mjs';
+
+const hash=()=>location.hash.slice(1);
+export function mountReading(article) {
+  const articleId=article.dataset.readingId;
+  const toc=get('.toc');
+  const contents=get('[data-toc]',toc);
+  const narrow=matchMedia('(max-width:700px)');
+  const fitContents=()=>{contents.open=!narrow.matches;};
+  fitContents();
+  narrow.addEventListener('change',fitContents);
+  const resume=get('[data-resume-article]');
+  connectEvidenceReturn(article);
+  const follow=()=>{
+    const original=hash();
+    let target=resolveAnchor(articleId,original);
+    const evidence=/^reading-reference-(.+)-[0-9]+$/.exec(original);
+    if(evidence&&!document.getElementById(original))target=resolveAnchor(articleId,evidence[1])||'reading-start';
+    if(target&&target!==original){
+      history.replaceState(history.state,'',location.pathname+location.search+'#'+target);
+      document.getElementById(target)?.scrollIntoView();
+    }
+
+    for(const link of all('a[href^="#"]',toc)){
+      if(link.hash==='#'+(target||original))link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  follow();
+  window.addEventListener('hashchange',follow);
+  const updateResume=()=>{
+    try{
+      const saved=personal.read().progress.find(row=>row.articleId===articleId);
+      resume.hidden=!saved;
+      if(saved)resume.replaceChildren('上次保存的位置 · ',anchorLink(articleId,saved.sectionId));
+    }catch{resume.hidden=true;}
+  };
+  updateResume();
+  personal.subscribe(updateResume);
+  get('[data-progress]',article)?.addEventListener('adonne-progress',updateResume);
+  for(const toggle of all('[data-term-toggle]',article)){
+    toggle.previousElementSibling.hidden=true;
+    toggle.hidden=false;
+    toggle.addEventListener('click',()=>{
+      const detail=toggle.nextElementSibling;
+      detail.hidden=!detail.hidden;
+      toggle.setAttribute('aria-expanded',String(!detail.hidden));
+    });
+  }
+  preserveEvidence(article);
+  for(const control of all('[data-copy-code]',article)){
+    control.hidden=false;
+    const figure=control.closest('figure');
+    const feedback=get('[data-copy-status]',figure);
+    control.addEventListener('click',async ()=>{
+      const source=all('.code-text',figure).map(line=>line.textContent).join('\n');
+      try{
+        await navigator.clipboard.writeText(source);
+        status(feedback,'已复制');
+      }catch{
+        const range=document.createRange();
+        range.selectNodeContents(get('code',figure));
+        const selection=window.getSelection();
+        selection.removeAllRanges();selection.addRange(range);
+        status(feedback,'已选中代码，请手动复制。',true);
+      }
+    });
+  }
+  const dialog=get('[data-image-dialog]',article);
+  if(dialog?.showModal){
+    const image=get('img',dialog),caption=get('p',dialog);
+    let trigger=null;
+    for(const link of all('[data-zoom-image]',article))link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      trigger=link;
+      image.src=link.href;
+      image.alt=get('img',link).alt;
+      caption.textContent=get('figcaption',link.parentElement).textContent;
+      dialog.showModal();
+    });
+    dialog.addEventListener('close',()=>trigger?.focus());
+  }
+  mountAnnotations(article,articleId);
+}

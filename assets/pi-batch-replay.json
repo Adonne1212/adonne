@@ -1,0 +1,228 @@
+{
+  "source": "https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts",
+  "observed": "2026-12-13",
+  "sha256": "ad36b9e9d18f16a9ce984b2c69c91de141612b147517f11b8593da788e0e2499",
+  "normalization": "LF, trimEnd + final newline",
+  "runtime": "v24.24.0",
+  "entry": "runAgentLoop",
+  "toolExecution": "sequential",
+  "method": "保留该文件的循环、派发、工具查找、事件与消息写回逻辑。替换导入项、参数校验、工具实现和模型流。没有设备、真实模型或远端请求。",
+  "keys": {
+    "A": "查询液位，返回 42 cm",
+    "B": "查询上限，返回 50 cm。unknown-tool 场景改用未注册名称",
+    "!": "错误结果",
+    "visible": "在本次回调或模型输入里能读到的工具结果编号"
+  },
+  "runs": [
+    {
+      "id": "same-batch",
+      "events": [
+        {
+          "event": "model-input",
+          "visible": []
+        },
+        {
+          "event": "start",
+          "key": "A"
+        },
+        {
+          "event": "before",
+          "key": "A",
+          "visible": []
+        },
+        {
+          "event": "execute",
+          "key": "A"
+        },
+        {
+          "event": "result",
+          "key": "A",
+          "error": false,
+          "value": "42 cm"
+        },
+        {
+          "event": "start",
+          "key": "B"
+        },
+        {
+          "event": "before",
+          "key": "B",
+          "visible": []
+        },
+        {
+          "event": "execute",
+          "key": "B"
+        },
+        {
+          "event": "result",
+          "key": "B",
+          "error": false,
+          "value": "50 cm"
+        },
+        {
+          "event": "model-input",
+          "visible": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "written": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "next-turn",
+      "events": [
+        {
+          "event": "model-input",
+          "visible": []
+        },
+        {
+          "event": "start",
+          "key": "A"
+        },
+        {
+          "event": "before",
+          "key": "A",
+          "visible": []
+        },
+        {
+          "event": "execute",
+          "key": "A"
+        },
+        {
+          "event": "result",
+          "key": "A",
+          "error": false,
+          "value": "42 cm"
+        },
+        {
+          "event": "model-input",
+          "visible": [
+            "A"
+          ]
+        },
+        {
+          "event": "start",
+          "key": "B"
+        },
+        {
+          "event": "before",
+          "key": "B",
+          "visible": [
+            "A"
+          ]
+        },
+        {
+          "event": "execute",
+          "key": "B"
+        },
+        {
+          "event": "result",
+          "key": "B",
+          "error": false,
+          "value": "50 cm"
+        },
+        {
+          "event": "model-input",
+          "visible": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "written": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "unknown-tool",
+      "events": [
+        {
+          "event": "model-input",
+          "visible": []
+        },
+        {
+          "event": "start",
+          "key": "A"
+        },
+        {
+          "event": "before",
+          "key": "A",
+          "visible": []
+        },
+        {
+          "event": "execute",
+          "key": "A"
+        },
+        {
+          "event": "result",
+          "key": "A",
+          "error": false,
+          "value": "42 cm"
+        },
+        {
+          "event": "start",
+          "key": "B"
+        },
+        {
+          "event": "result",
+          "key": "B",
+          "error": true
+        },
+        {
+          "event": "model-input",
+          "visible": [
+            "A",
+            "B!"
+          ]
+        }
+      ],
+      "written": [
+        "A",
+        "B!"
+      ]
+    },
+    {
+      "id": "truncated",
+      "events": [
+        {
+          "event": "model-input",
+          "visible": []
+        },
+        {
+          "event": "start",
+          "key": "A"
+        },
+        {
+          "event": "result",
+          "key": "A",
+          "error": true
+        },
+        {
+          "event": "start",
+          "key": "B"
+        },
+        {
+          "event": "result",
+          "key": "B",
+          "error": true
+        },
+        {
+          "event": "model-input",
+          "visible": [
+            "A!",
+            "B!"
+          ]
+        }
+      ],
+      "written": [
+        "A!",
+        "B!"
+      ]
+    }
+  ]
+}

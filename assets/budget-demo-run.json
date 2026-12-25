@@ -1,0 +1,77 @@
+{
+  "labId": "context-budget-lab",
+  "version": "1.0.0",
+  "type": "deterministic simulation",
+  "runs": [
+    {
+      "input": {
+        "capacity": 150,
+        "reserve": 30,
+        "includeNotes": true,
+        "referenceSize": 80
+      },
+      "result": {
+        "room": 120,
+        "used": 112,
+        "remaining": 8,
+        "rows": [
+          {
+            "name": "用户问题",
+            "size": 32,
+            "status": "保留"
+          },
+          {
+            "name": "检索片段",
+            "size": 80,
+            "status": "保留"
+          },
+          {
+            "name": "工具结果",
+            "size": 26,
+            "status": "跳过"
+          },
+          {
+            "name": "历史笔记",
+            "size": 18,
+            "status": "跳过"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "capacity": 150,
+        "reserve": 30,
+        "includeNotes": true,
+        "referenceSize": 55
+      },
+      "result": {
+        "room": 120,
+        "used": 113,
+        "remaining": 7,
+        "rows": [
+          {
+            "name": "用户问题",
+            "size": 32,
+            "status": "保留"
+          },
+          {
+            "name": "检索片段",
+            "size": 55,
+            "status": "保留"
+          },
+          {
+            "name": "工具结果",
+            "size": 26,
+            "status": "保留"
+          },
+          {
+            "name": "历史笔记",
+            "size": 18,
+            "status": "跳过"
+          }
+        ]
+      }
+    }
+  ]
+}
