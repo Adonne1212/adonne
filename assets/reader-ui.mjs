@@ -7,6 +7,21 @@ import {mountAnnotations} from './annotations-ui.mjs';
 const hash=()=>location.hash.slice(1);
 export function mountReading(article) {
   const articleId=article.dataset.readingId;
+  const picker=article.querySelector('[data-typeset]');
+  if(picker){
+    const key='adonne-reader-style-v1';
+    const apply=()=>{article.dataset.typeface=picker.value;};
+    try{
+      const saved=localStorage.getItem(key);
+      if([...picker.options].some(o=>o.value===saved))picker.value=saved;
+    }catch{}
+    picker.hidden=false;
+    apply();
+    picker.addEventListener('change',()=>{
+      apply();
+      try{localStorage.setItem(key,picker.value);}catch{}
+    });
+  }
   const toc=get('.toc');
   const contents=get('[data-toc]',toc);
   const narrow=matchMedia('(max-width:700px)');

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 608" width="912" height="608" role="img" aria-labelledby="label">
+ <title id="label">四块方砖和由它们的对角线围成的新正方形</title>
+ <defs>
+  <pattern id="ink" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+   <path d="M0 0V7" stroke="#f4e7bc" stroke-width="2"/>
+  </pattern>
+  <pattern id="net" width="26" height="26" patternUnits="userSpaceOnUse">
+   <path d="M0 26V0H26" stroke="#f4e7bc" stroke-width=".85" fill="none"/>
+  </pattern>
+  <path id="ear" d="M-208 0V-208H0Z"/>
+  <g id="ticks"><path d="M-232 0H-216m432 0h16M0-232v16M0 216v16"/></g>
+  <g id="dot"><circle cx="-208" r="7"/><circle cx="208" r="7"/></g>
+ </defs>
+ <rect width="912" height="608" fill="#123f35"/><path d="M0 0H912V608H0Z" fill="url(#net)" opacity=".2"/>
+ <g transform="translate(456 304)" fill="none" stroke="#dfdfb9" stroke-width="1.5">
+  <circle r="293.7" stroke-dasharray="2 7"/><circle r="249" opacity=".55"/><circle r="208"/>
+  <path d="M-460-230L460 230M-460 230L460-230M-388-388L388 388M-388 388L388-388M0-304V304M-456 0H456" opacity=".48"/>
+  <g stroke-width="2"><use href="#ticks"/><use href="#ticks" transform="rotate(45)"/></g>
+  <g fill="url(#ink)" stroke-width="3"><use href="#ear"/><use href="#ear" transform="rotate(90)"/><use href="#ear" transform="rotate(180)"/><use href="#ear" transform="rotate(270)"/></g>
+  <path d="M-208 0L0 -208L208 0L0 208Z" fill="#de5129" stroke="#feefc9" stroke-width="5"/>
+  <path d="M-208 0H208M0 -208V208" stroke-dasharray="6 4" stroke-width="2"/>
+  <path d="M-184 0L0 -184L184 0L0 184Z"/>
+  <circle r="22" fill="#f8e5b6"/><g fill="#f8e5b6"><use href="#dot"/><use href="#dot" transform="rotate(90)"/></g>
+  <g stroke-width="2"><path d="M-208 -189H-189V-208M189 208V189H208M-208 189H-189V208M189 -208V-189H208"/></g>
+  <g fill="#fbeac3" stroke="none" font-family="Georgia,serif" font-style="italic" text-anchor="middle" font-size="32">
+   <text x="-234" y="-217">A</text><text x="234" y="-217">B</text><text x="234" y="237">C</text><text x="-234" y="237">D</text>
+  </g>
+ </g>
+</svg>

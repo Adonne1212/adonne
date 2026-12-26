@@ -54,7 +54,7 @@ body:has(dialog[open]){overflow:hidden}
 .declaration h1{font:700 clamp(2.6rem,4.27vw,3.85rem)/1.29 var(--serif);color:#102e26;letter-spacing:-.035em;margin:1.15rem 0 1.5rem;white-space:nowrap}
 .declaration h1 em{font-style:normal;position:relative;color:#b93f1a}
 .declaration h1 em svg{position:absolute;top:100%;left:-2%;width:104%;height:.18em;fill:#d55428}
-.preamble{font-weight:420;max-width:24em;color:#30443d;line-height:1.85;font-size:clamp(1.065rem,1.4vw,1.22rem);text-wrap:pretty}
+
 .gateways{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.7rem}
 .gateways a{font-size:1.05rem;padding:.81rem 1.36rem;gap:.62rem;min-height:50px}
 .gateways a:not(.primary){background:transparent}
@@ -173,7 +173,7 @@ body:has([data-reading-id]):before{content:'';display:block;position:fixed;left:
  .frontispiece figure{align-self:center;width:min(95%,480px)}
  .declaration h1{font-size:clamp(1.95rem,9vw,3.1rem);margin:.65rem 0 .9rem}
  .declaration h1 em svg{top:97%}
- .preamble{font-size:1.045rem;line-height:1.7;max-width:32em}
+
  .rubric{font-size:.95rem;gap:.48rem}
  .gateways{margin-top:1rem}.gateways a{min-height:45px}
  .title-line{gap:.75rem;margin-bottom:1rem}
@@ -229,7 +229,7 @@ body:has([data-reading-id]):before{content:'';display:block;position:fixed;left:
 .spec-links a,.lens button,.try button,.volumes nav a,.node-actions a,.shelf nav a,.view-tools button,.bench>nav a{transition:transform .18s}
 .railmap button[data-stop]{transition:none}
 .railmap button[data-stop]:active{transform:translate(-50%,calc(var(--planet)/-2))}
-@media(min-width:961px){.preamble{max-width:26em}}
+
 @media(max-width:760px){
  .spec-links a[data-node-link="feedbackwriter-revision"]{font-size:.93rem;letter-spacing:-.04em;line-height:1.3}
  .cases-nav{scroll-margin-top:1rem}
@@ -292,5 +292,40 @@ body:has([data-reading-id]):before{content:'';display:block;position:fixed;left:
 @media(max-width:540px){
   .table-wrap :is(th,td){padding:.5rem .32rem;font-size:.93rem;line-height:1.55}
   .table-wrap th[style*="text-align:right"]{word-break:keep-all}
-  .frontispiece .preamble{text-wrap:pretty}
+
 }
+
+/* The epigraph and a path into the current issue */
+.front-quote{margin:1.75rem 0 0; color:var(--dark,#173f34)}
+.front-quote blockquote{font:500 clamp(1.3rem,1.7vw,1.5rem)/1.6 var(--serif);letter-spacing:.09em;background:none;color:inherit;border:0;padding:0;margin:0}
+.front-quote a{display:inline-flex;align-items:center;font:450 1rem/1.55 var(--sans);color:#505e53;min-height:2.35rem;text-decoration:none}
+.front-quote cite{font-style:normal}
+.front-quote a:before{content:'';width:1.95em;height:1px;margin-right:.7em;background:#b66240}
+.front-quote a span{color:var(--red);font-size:.95em}
+.front-quote a:hover cite{text-decoration:underline;text-underline-offset:.28em}
+.issue-guide{display:flex;align-items:center;gap:1.35rem 2.2rem;border-block:1px solid var(--line);padding:.78rem 0;margin:.12rem 0 2.4rem}
+.issue-guide a{display:flex;align-items:center;min-height:2.5rem;text-decoration:none;color:var(--deep)}
+.issue-guide a:hover{color:var(--red);text-decoration:underline;text-underline-offset:.35rem}
+.issue-guide .issue-heading{font:650 1.31rem/1.55 var(--serif);gap:.8rem;white-space:nowrap}
+.issue-guide small{font:600 .89rem/1.5 var(--sans);color:var(--red);letter-spacing:.09em}
+.issue-guide div{display:flex;flex-wrap:wrap;justify-content:space-around;column-gap:1rem;flex:1;font:500 1rem/1.6 var(--sans)}
+.issue-guide div a:after{content:"→";margin-left:.5rem;color:#966248}
+@media(max-width:965px){
+ .issue-guide{flex-direction:column;align-items:start;gap:.3rem;margin:0 0 1.8rem}
+ .issue-guide div{width:100%;justify-content:space-between}
+}
+@media(max-width:760px){
+ .front-quote{margin:1.22rem 0 0}
+ .front-quote blockquote{font-size:1.22rem}
+ .front-quote a{font-size:.93rem;min-height:2rem}
+ .issue-guide{gap:.1rem}
+ .issue-guide div{display:grid;gap:0}
+ .issue-guide div a{justify-content:space-between;min-height:2.7rem}
+}
+
+.article-tools select[data-typeset]{margin-left:auto;width:auto;min-width:0;height:40px;max-width:7.6rem;padding:.25rem .35rem;font:500 .93rem var(--sans);background:transparent;color:var(--deep);border:1px solid var(--line);border-radius:4px}
+.article-tools select[hidden]{display:none}
+.prose[data-typeface$="large"]>section[data-reading-section]{font-size:1.31rem;line-height:1.91}
+.prose[data-typeface^="song"]>section[data-reading-section]{font-family:var(--serif)}
+@media(max-width:760px){.issue-guide div{grid-template-columns:minmax(0,1fr);justify-content:stretch}}
+@media(max-width:380px){.article-tools button{font-size:.93rem;padding-inline:.3rem}}
