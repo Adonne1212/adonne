@@ -43,34 +43,18 @@ field.addEventListener('input',()=>{
  const hits=q?searchCatalog(allContent,topics,{q}):[];
  results.replaceChildren();
  dialog.querySelector('[data-recommend]').hidden=!!q;
- for(const {entry} of hits.slice(0,6)){
+ for(const {entry,passage,score} of hits.slice(0,6)){
   const row=document.createElement('a'),kind=document.createElement('span');
-  kind.textContent=entry.kind||entry.displayType;row.href=entry.url;
-  row.append(kind,entry.directoryTitle||entry.formalTitle||entry.title);results.append(row);
+  const inBody=score===1&&passage;
+  kind.textContent=entry.kind||entry.displayType;row.href=entry.url+(inBody?'#'+passage.id:'');
+  row.append(kind,(entry.directoryTitle||entry.formalTitle||entry.title)+(inBody?' · '+passage.title:''));results.append(row);
  }
  if(q&&!hits.length)results.textContent='没有匹配项。换个术语或试试简称。';
  const more=dialog.querySelector('.find-full');
  more.href=basePath+'/search/'+(q?'?'+new URLSearchParams({q}):'');
  more.textContent=hits.length?'查看全部 '+hits.length+' 项结果':'打开完整搜索';
 });
-const groups=document.querySelectorAll('[data-collection]');
-for(const anchor of document.querySelectorAll('a[href="#article-directory"]'))anchor.addEventListener('click',()=>document.querySelector('#article-directory').parentElement.open=true);
-if(location.hash==='#article-directory'&&document.querySelector('#article-directory')){
- const el=document.querySelector('#article-directory');el.parentElement.open=true;el.scrollIntoView();
-}
-if(groups.length){
- function choose(id){
-   const matched=Array.from(groups).find(g=>g.dataset.collection===id)||groups[0];
-   for(const group of groups)group.hidden=group!==matched;
-   for(const tab of document.querySelectorAll('[data-collection-link]'))tab.setAttribute('aria-current',String(tab.dataset.collectionLink===matched.dataset.collection));
- }
- choose(location.hash.slice(1));
- window.addEventListener('popstate',()=>choose(location.hash.slice(1)));
- for(const tab of document.querySelectorAll('[data-collection-link]'))tab.onclick=ev=>{
-  if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return;
-  ev.preventDefault();choose(tab.dataset.collectionLink);history.pushState(null,'',tab.hash);
- };
-}
+if(document.querySelector('.reading-hall'))import('./reading-desk.mjs');
 const article=document.querySelector('[data-reading-id]');
 if(article){
  const links=[...document.querySelectorAll('.toc ol a')];

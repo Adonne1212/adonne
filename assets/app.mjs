@@ -32,15 +32,27 @@ function search() {
       }
       if(url.href!==location.href)history.replaceState(history.state,'',url);
     }
+    if(root.dataset.search==='garden'&&!Object.values(values).some(value=>value.trim())){
+      get('[data-matches]',root).textContent='输入关键词或选一个筛选条件，即可查找站内资料。';
+      get('[data-results]',root).replaceChildren();
+      return;
+    }
     const rows=searchCatalog(allContent,topics,values);
     get('[data-matches]',root).textContent=rows.length?'找到 '+rows.length+' 个条目':'没有匹配结果';
-    list(get('[data-results]',root),rows,({entry,reason})=>{
+    list(get('[data-results]',root),rows,({entry,reason,passage})=>{
       const title=el('h3');
       const link=asset(entry.id);
       link.textContent=entry.directoryTitle||entry.title;
       title.append(link);
       const meta=[entry.kind||entry.displayType,entry.sourceMeta].filter(Boolean).join(' · ');
-      return [title,el('p',meta,'listing-meta'),el('p',entry.summary,'result-summary'),...reason?[el('p',reason,'search-match')]:[]];
+      const elements=[title,el('p',meta,'listing-meta')];
+      if(passage){
+        const jump=el('a','读这一段 · '+passage.title+' →','search-passage');
+        jump.href=entry.url+'#'+passage.id;
+        elements.push(el('p',passage.snippet,'result-summary'),jump);
+      } else elements.push(el('p',entry.summary,'result-summary'));
+      if(reason)elements.push(el('p',reason,'search-match'));
+      return elements;
     },'试试其他关键词，或清除筛选。');
   }
   form.addEventListener('input',()=>render(true));

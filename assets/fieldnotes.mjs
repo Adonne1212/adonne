@@ -1,3 +1,6 @@
+import {mountPolicy} from './tutor-panels.mjs';
+import {mountLesson} from './lesson-rehearsal.mjs';
+import {mountPrior,mountExam} from './evidence-figures.mjs';
 // Two records, oldest on the left. The optional three earlier records are zeros.
 export function recentSuccess(d, coldStart = false) {
   const weights = Array.from({length:coldStart ? 5 : 2}, (_,i)=>d**i);
@@ -9,6 +12,10 @@ export function weightText(weights) {
   return weights.map(v=>String(+v.toFixed(4))).join(' + ');
 }
 function mount(root) {
+  if(['small-tutor','hint-replay','assistant-checks'].includes(root.dataset.studyFigure))return mountPolicy(root);
+  if(root.dataset.studyFigure==='lesson-rehearsal')return mountLesson(root);
+  if(root.dataset.studyFigure==='brain-prior')return mountPrior(root);
+  if(root.dataset.studyFigure==='fixed-exam')return mountExam(root);
   const key='adonne-fieldnotes-v1:'+location.pathname+':'+root.dataset.studyFigure;
   let state;
   try { state=JSON.parse(sessionStorage.getItem(key)); } catch {}
