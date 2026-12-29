@@ -1,0 +1,9 @@
+[data-tr-lab] { padding: 1rem; background: #f3f6f2; color: #24372e; border: 1px solid #c9d8cd; border-radius: .5rem; }
+[data-tr-lab] .tr-lead { font-weight: 700; }
+[data-tr-lab] .tr-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+[data-tr-lab] button { padding: .65rem .8rem; border: 1px solid #536e5d; border-radius: .3rem; background: white; color: #20392a; font: inherit; cursor: pointer; }
+[data-tr-lab] button:focus-visible, [data-tr-lab] input:focus-visible { outline: 3px solid #a35019; outline-offset: 3px; }
+[data-tr-lab] .tr-result { min-height: 3em; border-left: .25rem solid #709078; padding: .6rem .8rem; background: white; }
+[data-tr-lab] fieldset { margin: 1rem 0 0; padding: .8rem; border: 1px solid #91a798; }
+[data-tr-lab] fieldset label { display: block; padding: .35rem 0; }
+@media (max-width: 480px) { [data-tr-lab] .tr-actions { display: grid; grid-template-columns: 1fr; } [data-tr-lab] button { text-align: left; } }

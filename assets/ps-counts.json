@@ -1,0 +1,37 @@
+{
+  "source": "https://github.com/HarvardAITutor/Study-Data-v4/blob/c5bf864c5369fbedd61c248743a89da95dcaa114/Harvard_AI_Tutor_Study_Data.dta",
+  "method": "无缺失的 rid、lect_AI、post_score、pre_score。条件 1 和 0 分别与论文 AI、课堂的样本量和中位数对应。成对结果按 rid × lect_AI 透视后只保留两列均有数值的标识。",
+  "commit": "c5bf864c5369fbedd61c248743a89da95dcaa114",
+  "sha256": "362b26d84d01024e3c77e172d929e2bf8cbb3c7b09a9acd64757b9c0c1bd117e",
+  "rows": 316,
+  "rid": 194,
+  "both": 122,
+  "only_zero": 52,
+  "only_one": 20,
+  "all_zero": {
+    "count": 174,
+    "mean": 3.565613,
+    "median": 3.5
+  },
+  "all_one": {
+    "count": 142,
+    "mean": 4.310446,
+    "median": 4.5
+  },
+  "paired_zero": {
+    "count": 122,
+    "mean": 3.693989,
+    "median": 3.791667
+  },
+  "paired_one": {
+    "count": 122,
+    "mean": 4.342213,
+    "median": 4.5
+  },
+  "one_minus_zero": {
+    "count": 122,
+    "mean": 0.648224,
+    "median": 0.5
+  },
+  "pandas": "3.0.2"
+}

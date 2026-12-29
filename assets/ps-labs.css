@@ -1,0 +1,12 @@
+[data-ps-lab]{container-type:inline-size;min-width:0;color:#203e33}
+[data-ps-lab] .ps-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;margin:.8rem 0}
+[data-ps-lab] label{display:grid;gap:.3rem;min-width:0;font-size:.98rem}
+[data-ps-lab] :is(select,button){min-height:44px;max-width:100%;font:inherit;color:#203e33;background:#fffdf6;border:1px solid #718b7b;border-radius:4px;padding:.4rem .65rem}
+[data-ps-lab] button{cursor:pointer;background:#e4eddf}
+[data-ps-lab] :is(select,button):focus-visible{outline:3px solid #b35a2e;outline-offset:2px}
+[data-ps-lab] [data-result]{padding:.8rem;margin:.9rem 0;background:#f1efe3;border-left:3px solid #477360;overflow-x:auto}
+[data-ps-lab] table{width:100%;border-collapse:collapse;font-size:.95rem}
+[data-ps-lab] caption{text-align:left;font-weight:600;margin-bottom:.5rem}
+[data-ps-lab] :is(th,td){padding:.35rem;text-align:left;border-bottom:1px solid #c5cebe}
+@container (max-width:420px){[data-ps-lab] .ps-controls{display:grid;grid-template-columns:minmax(0,1fr)}[data-ps-lab] :is(select,button){width:100%}[data-ps-lab] [data-result]{padding:.55rem}}
+[data-study-figure] [data-ps-lab] select{appearance:auto;padding-right:.4rem}
