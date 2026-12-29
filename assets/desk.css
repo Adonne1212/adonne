@@ -174,3 +174,9 @@
  .home-workbench img{aspect-ratio:1.83;object-fit:cover}
  .lab-extension>div:last-child{grid-template-columns:1fr}
 }
+
+.book-page .issue-place{display:inline-block;margin:0 0 1rem;font-weight:600;color:var(--red)}.reading-context a.issue-place{color:var(--red)}
+
+.prose .try-line{font:500 1rem/1.8 var(--sans);margin:.25rem 0 .8rem}
+.prose .try-line a{color:var(--deep);text-underline-offset:.28rem}
+#practice{scroll-margin-top:2.25rem}

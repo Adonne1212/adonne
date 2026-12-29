@@ -156,3 +156,9 @@
 .case-end-note p{margin-bottom:.3rem}
 .research-guide>header>p:last-child,.case-steps p,.question-shelf p,.case-body>section>p{text-wrap:pretty}
 #home-contents,.reading-hall [id^=volume-]{scroll-margin-top:1.35rem}
+
+.focus-index{display:flex;gap:.48rem 1.3rem;flex-wrap:wrap;font-size:1rem;margin:1.15rem 0;line-height:1.7}
+.focus-index a{color:var(--deep);text-decoration-color:#8b9f8d;text-underline-offset:.35rem}
+.focus-index a:hover{color:var(--red)}
+.question-shelf>section:focus-visible{outline:2px solid var(--red);outline-offset:.4rem}
+@media(max-width:640px){.focus-index{gap:.6rem 1.2rem}.focus-index a{padding:.2rem 0}}

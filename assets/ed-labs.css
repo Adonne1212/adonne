@@ -1,0 +1,16 @@
+[data-ed-lab]{min-width:0;color:#203e33;container-type:inline-size}
+[data-ed-lab] p{margin:.65rem 0;line-height:1.65}
+[data-ed-lab] .ed-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem;margin:1rem 0}
+[data-ed-lab] label{display:block;min-width:0;font-size:.95rem}
+[data-ed-lab] input[type=range],[data-ed-lab] select{display:block;width:100%;box-sizing:border-box;min-height:2.75rem;margin-top:.3rem}
+[data-ed-lab] select{padding:.45rem;border:1px solid #66796c;border-radius:.25rem;background:#fff;color:#203e33}
+[data-ed-lab] fieldset{border:1px solid #b5c0ae;margin:.75rem 0;padding:.7rem;min-width:0}
+[data-ed-lab] fieldset label:has(input[type=checkbox]){display:flex;gap:.4rem;align-items:center;min-height:2.75rem}
+[data-ed-lab] input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:#245b47}
+[data-ed-lab] output{float:right;font-weight:700}
+[data-ed-lab] input:focus-visible,[data-ed-lab] select:focus-visible{outline:3px solid #a74c25;outline-offset:2px}
+[data-ed-lab] .ed-result{background:#f1efe3;border-left:3px solid #3c6c53;padding:.7rem 1rem;margin-top:1rem;overflow-wrap:anywhere}
+[data-ed-lab] .ed-result ul,[data-ed-lab] .ed-result ol{padding-left:1.4rem;margin:.4rem 0}
+[data-ed-lab] .ed-result li{margin:.35rem 0}
+[data-ed-lab] .ed-clock b{display:inline-block;min-width:6.8rem;font-variant-numeric:tabular-nums}
+@container (max-width:360px){[data-ed-lab] .ed-result{padding:.65rem}[data-ed-lab] .ed-controls{grid-template-columns:1fr}}

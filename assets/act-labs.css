@@ -1,0 +1,12 @@
+[data-act-lab]{container-type:inline-size;min-width:0;color:#203e33}
+[data-act-lab] .act-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin:.7rem 0}
+[data-act-lab] label{display:grid;gap:.25rem;font-size:.97rem;min-width:0}
+[data-act-lab] label:has(input[type="checkbox"]){display:flex;align-items:center;min-height:44px;gap:.5rem}
+[data-act-lab] button,[data-act-lab] select,[data-act-lab] input[type="number"]{min-height:44px;font:inherit;border:1px solid #60766a;border-radius:4px;padding:.4rem .7rem;color:#203e33;background:#fffdf6}
+[data-act-lab] button{cursor:pointer;background:#e4eddf}[data-act-lab] button:hover{background:#d4e4d3}
+[data-act-lab] button:focus-visible,[data-act-lab] select:focus-visible,[data-act-lab] input:focus-visible{outline:3px solid #b35a2e;outline-offset:2px}
+[data-act-lab] input[type="checkbox"]{width:1.2rem;height:1.2rem;accent-color:#285c49}
+[data-act-lab] input[type="number"]{width:6rem}
+[data-act-lab] [role="status"]{padding:.75rem .85rem;background:#f1efe3;border-left:3px solid #477360;min-height:2.8rem}
+[data-act-lab] [data-log]{padding-left:1.5rem;max-height:15rem;overflow:auto}
+@container (max-width:420px){[data-act-lab] .act-controls{align-items:stretch;flex-direction:column}[data-act-lab] .act-controls>*{width:100%}}

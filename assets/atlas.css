@@ -468,3 +468,14 @@
  .problem-tree:has([data-line="interaction"]){height:280px;padding-top:32px}
  .problem-tree:has([data-line="interaction"]) a{height:20%}
 }
+
+.classroom-index{margin:3.5rem 0 2.5rem;scroll-margin-top:1.2rem}
+.practice-jump,.classroom-index p{font-size:1.04rem;line-height:1.8;color:var(--mute)}
+.classroom-index>div:last-child{margin:1.5rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:4rem}
+.classroom-index details{border-top:1px solid var(--line);padding:1rem 0}
+.classroom-index summary{cursor:pointer;font:600 1.19rem/1.62 var(--serif);color:var(--deep)}
+.classroom-index summary::marker{color:var(--red)}
+.classroom-index ol{padding-left:1.85rem;list-style-type:decimal-leading-zero;margin-bottom:.25rem}
+.classroom-index li{line-height:1.8;margin:.5rem 0;padding-left:.4rem}
+.classroom-index li::marker{color:var(--red);font:italic 1rem Georgia,serif}
+@media(max-width:700px){.classroom-index>div:last-child{grid-template-columns:1fr}.practice-jump{display:flex;flex-wrap:wrap;gap:.45rem}}

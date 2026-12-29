@@ -38,6 +38,12 @@ if(one('.wayfinder')){
 }
 if(one('.bench')){
  const swap=(scroll=false)=>{
+   if(location.hash==='#classroom'||location.hash.startsWith('#practice-')){
+    const aim=document.getElementById(location.hash.slice(1));
+    if(aim?.matches('.classroom-index details'))aim.open=true;
+    if(aim&&scroll)aim.scrollIntoView();
+    return;
+   }
    let id=location.hash.slice(7);
    if(!all('[data-bench]').some(el=>el.dataset.bench===id))id=one('[data-bench]').dataset.bench;
    for(const el of all('[data-bench]'))mark(el,el.dataset.bench===id);

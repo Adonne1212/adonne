@@ -1,0 +1,23 @@
+#case-study{border-block:1px solid var(--line,#c8ccbf);margin:3.5rem 0;padding:2.5rem 0;color:var(--deep,#214237);line-height:1.8;scroll-margin-top:1rem}
+#case-study .case-eyebrow{font:650 .93rem/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.1em;color:var(--red,#a64025)}
+#case-study h2{font:650 clamp(1.55rem,3vw,2.25rem)/1.45 var(--serif,serif);margin:.35rem 0 .7rem}
+#case-study h3{font:650 clamp(1.2rem,2vw,1.55rem)/1.5 var(--serif,serif);margin:0 0 .8rem}
+#case-study header{max-width:45rem}
+#case-study [data-case-app]{background:#f0efe5;border:1px solid var(--line,#c8ccbf);border-top:3px solid var(--green,#285c49);padding:clamp(1rem,2.8vw,1.65rem);margin:1.3rem 0;min-width:0}
+#case-study [data-case-app][hidden]{display:none}
+#case-study [data-case-focus]:focus{outline:none}
+#case-study .case-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+#case-study button{font:inherit;line-height:1.5;text-align:left;min-height:44px;max-width:100%;padding:.5rem .8rem;border:1px solid #718b7b;border-radius:4px;color:#173f32;background:#fffdf6;cursor:pointer;overflow-wrap:anywhere}
+#case-study button:hover:not(:disabled){background:#e3ecdc;border-color:#285c49}
+#case-study button[aria-pressed="true"]{background:#285c49;color:#fff;border-color:#285c49}
+#case-study button:disabled{opacity:.6;cursor:default}
+#case-study :is(button,a,summary):focus-visible{outline:3px solid #b35a2e;outline-offset:3px}
+#case-study .case-paper,#case-study .case-review{padding:.8rem 1rem;background:#fffdf6;border-left:3px solid #285c49;margin:1rem 0}
+#case-study .case-paper p{margin:.25rem 0}
+#case-study .case-speech,#case-study .case-notice{padding:.7rem .9rem;background:#fffdf6;border-left:3px solid #b94d28}
+#case-study .case-review p{margin:.7rem 0}#case-study .case-review b{display:block}
+#case-study .case-nav{border-top:1px solid #c8ccbf;margin-top:1.2rem;padding-top:.9rem}
+#case-study .case-static{border-top:1px solid var(--line,#c8ccbf);padding-top:.8rem}
+#case-study .case-static summary{cursor:pointer;font-weight:600}
+#case-study .case-foot{font-size:.92rem;color:var(--mute,#596b60);margin-bottom:0}
+@media(max-width:420px){#case-study{margin:2.25rem 0;padding:1.65rem 0}#case-study [data-case-app]{padding:.9rem}#case-study .case-actions{display:grid;grid-template-columns:minmax(0,1fr)}#case-study button{width:100%}}

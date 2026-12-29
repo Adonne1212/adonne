@@ -1,0 +1,14 @@
+[data-walk-lab] .walk-settings,[data-walk-lab] label{display:grid;gap:.6rem}
+[data-walk-lab] .walk-settings{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));align-items:end;gap:1rem}
+[data-walk-lab] :is(select,input){width:100%;min-width:0;max-width:100%;accent-color:var(--deep)}
+[data-walk-lab] :is(button,input,select){min-height:44px;font-size:1rem}
+[data-walk-lab] .walk-buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+[data-walk-lab] button[aria-pressed=true]{background:var(--deep);color:var(--white)}
+[data-walk-lab] .walk-result{background:var(--white);padding:.85rem 1rem;margin:.9rem 0;border-block:1px solid var(--line)}
+[data-walk-lab] .walk-result p{font-size:1rem;line-height:1.8;margin:.42rem 0}
+[data-walk-lab] .walk-result svg{width:100%;display:block;height:auto;max-width:31rem;margin:auto}
+[data-walk-lab] .walk-result b{color:var(--red)}
+[data-walk-lab] .walk-rule{height:.55rem;background:var(--wash)}
+[data-walk-lab] .walk-rule i{display:block;height:100%;background:var(--green)}
+[data-walk-lab] .walk-rule:first-of-type i{background:var(--red)}
+@media(max-width:520px){[data-walk-lab] .walk-result{padding:.65rem}.fieldnote:has([data-walk-lab]){padding:.85rem}}

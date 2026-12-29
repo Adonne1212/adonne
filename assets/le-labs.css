@@ -1,0 +1,16 @@
+[data-le-lab] { padding: 1rem; border: 1px solid #9caea3; border-radius: .7rem; background: #f7faf6; color: #203e34; }
+[data-le-lab] fieldset { border: 0; padding: 0; margin: .8rem 0; min-width: 0; }
+[data-le-lab] legend { font-weight: 700; margin-bottom: .5rem; }
+[data-le-lab] label { display: block; margin: .55rem 0; line-height: 1.5; }
+[data-le-lab] input[type=number] { max-width: 6rem; font: inherit; padding: .3rem; }
+[data-le-lab] input[type=radio], [data-le-lab] input[type=checkbox] { accent-color: #17644e; width: 1.15rem; height: 1.15rem; vertical-align: middle; }
+[data-le-lab] button { font: inherit; padding: .45rem .8rem; border: 1px solid #23604e; border-radius: .35rem; background: #fff; color: #174b3b; cursor: pointer; }
+[data-le-lab] button:disabled { opacity: .6; cursor: default; }
+[data-le-lab] :focus-visible { outline: 3px solid #c06c23; outline-offset: 3px; }
+[data-le-lab] .le-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .6rem; }
+[data-le-lab] .le-choices label { border: 1px solid #a7b7aa; border-radius: .35rem; padding: .5rem; margin: 0; }
+[data-le-lab] .le-choices span { display: block; }
+[data-le-lab] svg { display: block; width: 100%; max-width: 15rem; height: auto; color: #1b624a; }
+[data-le-lab] svg text { fill: currentColor; stroke: none; font-size: 9px; }
+[data-le-lab] .le-feedback:not(:empty) { border-left: 3px solid #23775c; padding: .6rem .8rem; background: #e7f0e8; }
+[data-le-lab] .le-hints { padding-left: 1.4rem; }

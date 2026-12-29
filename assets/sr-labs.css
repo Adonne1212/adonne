@@ -1,0 +1,14 @@
+[data-sr-lab] { padding: 1rem; border: 1px solid #a5b4a4; border-radius: .7rem; background: #f8faf6; color: #203c31; }
+[data-sr-lab] fieldset { min-width: 0; border: 0; padding: 0; margin: .8rem 0; }
+[data-sr-lab] legend { font-weight: 700; }
+[data-sr-lab] label { display: block; margin: .65rem 0; line-height: 1.55; }
+[data-sr-lab] input, [data-sr-lab] select, [data-sr-lab] textarea, [data-sr-lab] button { font: inherit; }
+[data-sr-lab] input[type=number] { width: 4rem; }
+[data-sr-lab] input[type=text], [data-sr-lab] textarea, [data-sr-lab] select { max-width: 100%; box-sizing: border-box; }
+[data-sr-lab] textarea { display: block; width: 100%; margin-top: .35rem; }
+[data-sr-lab] input[type=radio], [data-sr-lab] input[type=checkbox] { accent-color: #17644e; width: 1.15rem; height: 1.15rem; vertical-align: middle; }
+[data-sr-lab] input[type=range] { width: min(14rem, 60%); vertical-align: middle; }
+[data-sr-lab] button { padding: .45rem .8rem; border: 1px solid #23604e; border-radius: .35rem; background: #fff; color: #174b3b; cursor: pointer; }
+[data-sr-lab] :focus-visible { outline: 3px solid #b56321; outline-offset: 3px; }
+[data-sr-lab] .sr-feedback:not(:empty), [data-sr-lab] .sr-shown:not(:empty) { border-left: 3px solid #23775c; padding: .6rem .8rem; background: #e7f0e8; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-sr-lab] ol { padding-left: 1.5rem; }
