@@ -6,7 +6,7 @@ export function readingReturn(source,allowLab=false){
   const [path,anchor,extra]=source.split('#');
   if(extra!==undefined||anchor&&!/^[a-z0-9-]+$/.test(anchor))return null;
   if([basePath+'/archaeology/',basePath+'/archaeology/?view=compare'].includes(path)&&anchor?.startsWith('node-')&&Object.hasOwn(byId,anchor.slice(5)))return source;
-  const entry=Object.values(byId).find(item=>item.url===path);
+  const entry=Object.values(byId).find(item=>item.url===path||(item.pathId && item.url+'?path='+item.pathId===path));
   if(!entry||!['article','archaeology',...allowLab?['experiment']:[]].includes(entry.type))return null;
   if(!anchor||entry.type==='experiment')return source;
   const target=resolveAnchor(entry.id,anchor);
@@ -88,7 +88,9 @@ export function connectEvidenceReturn(article){
     counts.set(section,index);
     const anchor='reading-reference-'+section+'-'+index;
     link.id=anchor;
-    target.searchParams.set('from',location.pathname+'#'+anchor);
+    const id=byId[article.dataset.readingId]?.pathId;
+    const path=id&&location.search==='?path='+id?location.search:'';
+    target.searchParams.set('from',location.pathname+path+'#'+anchor);
     link.href=target.pathname+target.search+target.hash;
   }
 }

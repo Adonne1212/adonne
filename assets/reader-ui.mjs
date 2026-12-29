@@ -7,6 +7,14 @@ import {mountAnnotations} from './annotations-ui.mjs';
 const hash=()=>location.hash.slice(1);
 export function mountReading(article) {
   const articleId=article.dataset.readingId;
+  const template=article.querySelector('template[data-path-end]');
+  if(template && location.search==='?path='+template.dataset.pathEnd){
+    const end=article.querySelector('#reading-end');
+    end.replaceChildren(template.content.cloneNode(true));
+    end.setAttribute('aria-label','串读导航');
+    for(const anchor of end.querySelectorAll('[data-path-direction]'))anchor.rel=anchor.dataset.pathDirection;
+    article.querySelector('[data-order]').replaceChildren(article.querySelector('template[data-path-heading]').content.cloneNode(true));
+  }
   const picker=article.querySelector('[data-typeset]');
   if(picker){
     const key='adonne-reader-style-v1';

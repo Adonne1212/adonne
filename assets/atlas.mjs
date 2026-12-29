@@ -5,7 +5,7 @@ const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s);
 function mark(el,v){el.setAttribute('aria-current',String(v))}
 if(one('.wayfinder')){
  const routes=all('[data-track]').map(b=>b.dataset.track.split(','));
- const captions=['用作答选择帮助，把练习分散到几天后，再独立测一次。','学生做了什么，哪里卡住了？换一种解释后，怎样检查理解？','教师选择解释、安排练习。推广之后，谁负责维护，谁来检验效果？'];
+ const captions=['先读作答，再选一句提示。等助教进了教室，怎样知道学生独立做题时也有进步？','学生做了什么，哪里卡住了？换一种解释后，怎样检查理解？','教师选择解释、安排练习。推广之后，谁负责维护，谁来检验效果？'];
  const controls=all('[data-stop]');
  function select(i,track=-1,persist=true){
   if(!routes[track]?.includes(i))track=-1;
