@@ -4,5 +4,432 @@
 <circle cx="24" cy="8" r="5.6" fill="#ce4924"/>
 <path d="M23 41C12 30 1 33 1 16C13 19 20 26 23 41M23 32C19 21 10 21 9 6C21 11 24 21 23 32M25 41C36 30 47 33 47 16C35 19 28 26 25 41M25 32C29 21 38 21 39 6C27 11 24 21 25 32"/></svg>Adonné</a><nav class="nav" id="global-navigation" aria-label="主要导航"><a href="/adonne/" aria-label="首页"><span>首页</span></a><a href="/adonne/research/" aria-label="研究地图"><span>研究地图</span></a><a href="/adonne/reading/" aria-label="阅读室"><span>阅读室</span></a><a href="/adonne/archaeology/" aria-label="技术考古"><span>技术考古</span></a><a href="/adonne/workshop/" aria-label="实验室"><span>实验室</span></a><a href="/adonne/library/" aria-label="资料馆" aria-current="page"><span>资料馆</span></a><a href="/adonne/garden/" aria-label="花园"><span>花园</span></a></nav><nav class="utility" aria-label="个人导航"><a href="/adonne/search/" aria-label="搜索"><svg aria-hidden="true" class="emblem i-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0"/></svg><span>搜索</span></a><a href="/adonne/learning/" aria-label="我的学习"><svg aria-hidden="true" class="emblem i-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3Q5 2 6 2H18Q19 2 19 3V22L12 17L5 22Z"/></svg><span>我的学习</span></a><button type="button" data-menu aria-controls="global-navigation" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" class="emblem i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></nav></div></header><dialog id="finder" aria-label="搜索全站"><form action="/adonne/search/" role="search"><svg aria-hidden="true" class="emblem i-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0"/></svg><input autofocus type="search" name="q" placeholder="查找文章、来源、概念或实验" aria-label="搜索关键词"><button type="button" aria-label="关闭搜索" data-exit><svg aria-hidden="true" class="emblem i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5L19 19M5 19L19 5"/></svg></button></form>
 <div class="find-body"><div data-recommend><h2>常用入口</h2><div class="quick-picks"><a href="/adonne/fieldwork/">一张折线图</a><a href="/adonne/history/">研究年表</a><a href="/adonne/compare/">六项研究对读</a><a href="/adonne/guide/">从一道题读起</a><a href="/adonne/archaeology/">技术考古</a><a href="/adonne/research/">研究地图</a><a href="/adonne/research/#research-updates">近期更新</a><a href="/adonne/library/">资料馆</a></div></div><div data-quick-hits></div></div><a class="find-full" href="/adonne/search/">打开完整搜索</a></dialog>
-<main id="main" class="shell page"><div class="source-page"><nav class="source-trail" aria-label="资料导航"><a href="/adonne/library/?item=cm-langgraph-source"><svg aria-hidden="true" class="emblem i-folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H10L13 8H22V20H2ZM3 10H21"/></svg> 资料馆</a><a hidden data-source-return>返回阅读原处</a></nav><div class="source-spread"><div class="source-slip"><p class="source-kind">源码</p><header class="page-head"><h1>LangGraph 0.2.76 · 状态恢复与消息合并</h1></header><p class="source-meta"></p><p class="source-commit">提交 <code>2e36189c165c1100d65dce52d3c43e084fc27a9f</code></p><p class="source-summary">固定仓库提交核对状态读取、消息同 ID 更新和单字段并发写入。</p><div class="row source-actions"><a href="https://github.com/langchain-ai/langgraph/tree/2e36189c165c1100d65dce52d3c43e084fc27a9f" class="button primary">打开原始资料 ↗</a><button type="button" data-copy-citation hidden>复制引用</button><a class="button" download="cm-langgraph-source.bib" href="data:application/x-bibtex;charset=utf-8,%40misc%7Bcm-langgraph-source%2C%0A%20%20title%20%3D%20%7BLangGraph%200.2.76%20%C2%B7%20%E7%8A%B6%E6%80%81%E6%81%A2%E5%A4%8D%E4%B8%8E%E6%B6%88%E6%81%AF%E5%90%88%E5%B9%B6%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fgithub.com%2Flangchain-ai%2Flanggraph%2Ftree%2F2e36189c165c1100d65dce52d3c43e084fc27a9f%7D%2C%0A%20%20note%20%3D%20%7Bcommit%202e36189c165c1100d65dce52d3c43e084fc27a9f%7D%0A%7D%0A">下载 BibTeX</a><span role="status" data-citation-status></span></div><details class="source-citation"><summary>查看引用文本</summary><p data-citation-text>LangGraph 0.2.76 · 状态恢复与消息合并. commit 2e36189c165c1100d65dce52d3c43e084fc27a9f https://github.com/langchain-ai/langgraph/tree/2e36189c165c1100d65dce52d3c43e084fc27a9f</p></details></div><div class="pinpoints"><section class="section"><h2>精确出处</h2><ol class="listing"><li id="version"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/pyproject.toml#L1-L16">图和检查点包的版本声明</a></h3><p>libs/langgraph/pyproject.toml · L1–L16 · commit 2e36189c165c</p></li><li id="checkpoint-version"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/pyproject.toml#L1-L14">仓库中检查点包的版本声明</a></h3><p>libs/checkpoint/pyproject.toml · L1–L14 · commit 2e36189c165c</p></li><li id="lookup"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L90-L215">InMemorySaver 按线程、命名空间与检查点读取</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L90–L215 · commit 2e36189c165c</p></li><li id="save"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L300-L390">InMemorySaver 保存检查点及其父节点</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L300–L390 · commit 2e36189c165c</p></li><li id="update"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/pregel/__init__.py#L1040-L1390">update_state 读取原检查点并组织更新</a></h3><p>libs/langgraph/langgraph/pregel/__init__.py · L1040–L1390 · commit 2e36189c165c</p></li><li id="messages"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/graph/message.py#L145-L205">add_messages 按消息 ID 合并与删除</a></h3><p>libs/langgraph/langgraph/graph/message.py · L145–L205 · commit 2e36189c165c</p></li><li id="concurrent"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/channels/last_value.py#L25-L56">LastValue 对同一步多次更新报错</a></h3><p>libs/langgraph/langgraph/channels/last_value.py · L25–L56 · commit 2e36189c165c</p></li><li id="memory-only"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L20-L55">InMemorySaver 的调试用途</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L20–L55 · commit 2e36189c165c</p></li></ol></section><div class="row"><button type="button" data-bookmark="cm-langgraph-source" aria-pressed="false">收藏</button><span class="feedback" role="status"></span></div><div data-quick-notes="cm-langgraph-source"><details class="annotation" data-annotation=""><summary>批注</summary><div data-comments></div><form><label>我的批注<textarea name="body" rows="3" maxlength="24000" required></textarea></label><div class="row">
- <button type="submit">保存批注</button><button type="button" data-cancel-edit hidden>取消修改</button><button type="button" data-annotation-close>收起</button><span role="status"></span></div></form></details></div><section class="section" id="content-relations"><h2>接着读</h2><h3>哪些条目引用这里</h3><ul class="listing"><li><a href="/adonne/read/cm-corrected-checkpoint/">下次打开时，助教还记得这句纠正吗？</a><ul><li><a href="/adonne/read/cm-corrected-checkpoint/#restore">先找对线程，再找检查点</a></li><li><a href="/adonne/read/cm-corrected-checkpoint/#merge">更正一条消息，旧话会留下吗？</a></li><li><a href="/adonne/read/cm-corrected-checkpoint/#conflict">两位老师同时修改，会怎样？</a></li></ul></li></ul></section></div></div></div></main><footer><div class="shell"><span><a href="/adonne/">Adonné</a> <span data-site-version>V0.4.1</span></span><a href="/adonne/learning/#backup">数据备份</a></div></footer></body></html>
+<main id="main" class="shell page"><div class="source-page"><nav class="source-trail" aria-label="资料导航"><a href="/adonne/library/?item=cm-langgraph-source"><svg aria-hidden="true" class="emblem i-folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H10L13 8H22V20H2ZM3 10H21"/></svg> 资料馆</a><a hidden data-source-return>返回阅读原处</a></nav><div class="source-spread"><div class="source-slip"><p class="source-kind">源码</p><header class="page-head"><h1>LangGraph 0.2.76 · 状态恢复与消息合并</h1></header><p class="source-meta"></p><p class="source-commit">提交 <code>2e36189c165c1100d65dce52d3c43e084fc27a9f</code></p><p class="source-summary">固定仓库提交核对状态读取、消息同 ID 更新和单字段并发写入。</p><div class="row source-actions"><a href="https://github.com/langchain-ai/langgraph/tree/2e36189c165c1100d65dce52d3c43e084fc27a9f" class="button primary">打开原始资料 ↗</a><button type="button" data-copy-citation hidden>复制引用</button><a class="button" download="cm-langgraph-source.bib" href="data:application/x-bibtex;charset=utf-8,%40misc%7Bcm-langgraph-source%2C%0A%20%20title%20%3D%20%7BLangGraph%200.2.76%20%C2%B7%20%E7%8A%B6%E6%80%81%E6%81%A2%E5%A4%8D%E4%B8%8E%E6%B6%88%E6%81%AF%E5%90%88%E5%B9%B6%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fgithub.com%2Flangchain-ai%2Flanggraph%2Ftree%2F2e36189c165c1100d65dce52d3c43e084fc27a9f%7D%2C%0A%20%20note%20%3D%20%7Bcommit%202e36189c165c1100d65dce52d3c43e084fc27a9f%7D%0A%7D%0A">下载 BibTeX</a><span role="status" data-citation-status></span></div><details class="source-citation"><summary>查看引用文本</summary><p data-citation-text>LangGraph 0.2.76 · 状态恢复与消息合并. commit 2e36189c165c1100d65dce52d3c43e084fc27a9f https://github.com/langchain-ai/langgraph/tree/2e36189c165c1100d65dce52d3c43e084fc27a9f</p></details></div><div class="pinpoints"><section id="runtime-test" style="min-width:0"><h2>从旧版本另开分支，读到的会是哪一条？</h2><p>本站实测 · Windows，Python 3.14.3，内存检查点。输入全是虚构对话。<a href="/adonne/read/cm-corrected-checkpoint/#runtime">回到正文看两次读取的差别 →</a></p><p>若要复跑，请把脚本和依赖清单另存到新目录，在独立环境中用 <code>python -m pip install -r requirements.lock</code> 安装，再运行 <code>python runtime_proof.py</code>。部分依赖可能需要编译。脚本会在同一目录写入或覆盖 <code>receipt.json</code>。每次的检查点编号不同，核对消息、父节点和断言即可。</p><details class="source-citation"><summary>Python 脚本 · runtime_proof.py</summary><pre tabindex="0" aria-label="Python 脚本 · runtime_proof.py" style="max-height:32rem;max-width:100%;overflow:auto"><code>&quot;&quot;&quot;Offline LangGraph checkpoint experiment with invented messages only.
+
+Run with the isolated Python environment documented in followup.md. The graph
+contains only deterministic Python nodes; it never calls a language model.
+&quot;&quot;&quot;
+import json
+import os
+import platform
+import sys
+from importlib.metadata import version
+from pathlib import Path
+from typing import Annotated
+from typing_extensions import TypedDict
+
+os.environ[&#39;LANGCHAIN_TRACING_V2&#39;] = &#39;false&#39;
+os.environ[&#39;LANGSMITH_TRACING&#39;] = &#39;false&#39;
+
+from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
+
+EXPECTED = {&#39;langgraph&#39;: &#39;0.2.76&#39;, &#39;langgraph-checkpoint&#39;: &#39;2.0.16&#39;, &#39;langchain-core&#39;: &#39;0.3.41&#39;}
+versions = {name: version(name) for name in EXPECTED}
+if versions != EXPECTED:
+    raise RuntimeError(f&#39;Wrong environment: expected {EXPECTED}, got {versions}&#39;)
+
+class State(TypedDict):
+    messages: Annotated[list, add_messages]
+
+def inspect_draft(state):
+    # This is an intentionally incorrect, fixed demonstration response.
+    return {&#39;messages&#39;: [AIMessage(id=&#39;a1&#39;, content=&#39;这一步是对的。&#39;)]}
+
+def resume_note(state):
+    # A deterministic node to show which prior messages reached resumed work.
+    saw = any(message.id == &#39;s2&#39; for message in state[&#39;messages&#39;])
+    text = &#39;已看到学生纠正。&#39; if saw else &#39;没有看到学生纠正。&#39;
+    return {&#39;messages&#39;: [AIMessage(id=&#39;r1&#39;, content=text)]}
+
+def snapshot(graph, config):
+    state = graph.get_state(config)
+    return {
+        &#39;thread&#39;: state.config[&#39;configurable&#39;][&#39;thread_id&#39;],
+        &#39;checkpoint&#39;: state.config[&#39;configurable&#39;][&#39;checkpoint_id&#39;],
+        &#39;parent_checkpoint&#39;: (state.parent_config or {}).get(&#39;configurable&#39;, {}).get(&#39;checkpoint_id&#39;),
+        &#39;next&#39;: list(state.next),
+        &#39;messages&#39;: [{&#39;id&#39;: m.id, &#39;type&#39;: m.type, &#39;content&#39;: m.content}
+                     for m in state.values.get(&#39;messages&#39;, [])],
+    }
+
+def ids(row):
+    return [m[&#39;id&#39;] for m in row[&#39;messages&#39;]]
+
+def run():
+    graph = (StateGraph(State)
+             .add_node(&#39;inspect&#39;, inspect_draft)
+             .add_node(&#39;resume_note&#39;, resume_note)
+             .add_edge(START, &#39;inspect&#39;)
+             .add_edge(&#39;inspect&#39;, &#39;resume_note&#39;)
+             .add_edge(&#39;resume_note&#39;, END)
+             .compile(checkpointer=InMemorySaver(), interrupt_before=[&#39;resume_note&#39;]))
+    thread_a = {&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;A&#39;}}
+    thread_b = {&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;B&#39;}}
+    graph.invoke({&#39;messages&#39;: [HumanMessage(id=&#39;s1&#39;, content=&#39;我写下 3x=17+5。&#39;)]}, thread_a)
+    a1_state = graph.get_state(thread_a)
+    a1 = snapshot(graph, a1_state.config)
+    assert ids(a1) == [&#39;s1&#39;, &#39;a1&#39;] and a1[&#39;next&#39;] == [&#39;resume_note&#39;]
+
+    # New ID: append a student&#39;s correction to the selected checkpoint.
+    corrected_config = graph.update_state(a1_state.config, {
+        &#39;messages&#39;: [HumanMessage(id=&#39;s2&#39;, content=&#39;我写反了，应该先减 5。&#39;)]
+    }, as_node=&#39;inspect&#39;)
+    a2 = snapshot(graph, corrected_config)
+    assert ids(a2) == [&#39;s1&#39;, &#39;a1&#39;, &#39;s2&#39;]
+
+    # Same IDs in a different thread have their own state.
+    graph.invoke({&#39;messages&#39;: [HumanMessage(id=&#39;s1&#39;, content=&#39;我写下 3x=12。&#39;)]}, thread_b)
+    b1 = snapshot(graph, thread_b)
+    assert ids(b1) == [&#39;s1&#39;, &#39;a1&#39;] and b1[&#39;messages&#39;][0][&#39;content&#39;] != a1[&#39;messages&#39;][0][&#39;content&#39;]
+
+    # Fork *from A1*, not A2: same ID replaces a1 in this branch.
+    branch_config = graph.update_state(a1_state.config, {
+        &#39;messages&#39;: [AIMessage(id=&#39;a1&#39;, content=&#39;更正：这一步有误，应先减 5。&#39;)]
+    }, as_node=&#39;inspect&#39;)
+    a3 = snapshot(graph, branch_config)
+    assert ids(a3) == [&#39;s1&#39;, &#39;a1&#39;] and a3[&#39;messages&#39;][1][&#39;content&#39;].startswith(&#39;更正&#39;)
+    a2_after_branch = snapshot(graph, corrected_config)
+    a1_after_branch = snapshot(graph, a1_state.config)
+    latest_after_branch = snapshot(graph, thread_a)
+    assert latest_after_branch[&#39;checkpoint&#39;] == a3[&#39;checkpoint&#39;]
+    assert a3[&#39;parent_checkpoint&#39;] == a1[&#39;checkpoint&#39;]
+    assert a2[&#39;parent_checkpoint&#39;] == a1[&#39;checkpoint&#39;]
+    assert ids(a2_after_branch) == [&#39;s1&#39;, &#39;a1&#39;, &#39;s2&#39;]
+    assert a1_after_branch[&#39;messages&#39;][1][&#39;content&#39;] == &#39;这一步是对的。&#39;
+
+    # Resume precisely from A2, not from the thread-only latest selector.
+    graph.invoke(None, corrected_config)
+    resumed = snapshot(graph, thread_a)
+    # We log the actual result and assert it really ran from A2&#39;s history.
+    assert ids(resumed) == [&#39;s1&#39;, &#39;a1&#39;, &#39;s2&#39;, &#39;r1&#39;]
+    assert resumed[&#39;messages&#39;][-1][&#39;content&#39;] == &#39;已看到学生纠正。&#39;
+
+    # Same-ID removal creates a new current state; it does not erase A2 history.
+    remove_config = graph.update_state({
+        &#39;configurable&#39;: {&#39;thread_id&#39;: &#39;A&#39;, &#39;checkpoint_ns&#39;: &#39;&#39;, &#39;checkpoint_id&#39;: resumed[&#39;checkpoint&#39;]}
+    }, {&#39;messages&#39;: [RemoveMessage(id=&#39;a1&#39;)]}, as_node=&#39;resume_note&#39;)
+    removed = snapshot(graph, remove_config)
+    a2_after_remove = snapshot(graph, corrected_config)
+    assert &#39;a1&#39; not in ids(removed) and &#39;a1&#39; in ids(a2_after_remove)
+    return {
+        &#39;environment&#39;: {&#39;python&#39;: platform.python_version(), &#39;platform&#39;: platform.platform(), &#39;packages&#39;: versions},
+        &#39;scope&#39;: &#39;虚构消息；本地 InMemorySaver；无 LLM、外部请求、真实学生数据。&#39;,
+        &#39;initial_A1&#39;: a1,
+        &#39;student_corrected_A2&#39;: a2,
+        &#39;other_thread_B1&#39;: b1,
+        &#39;branch_from_A1_same_id_A3&#39;: a3,
+        &#39;read_A1_again&#39;: a1_after_branch,
+        &#39;read_A2_after_branch&#39;: a2_after_branch,
+        &#39;thread_only_latest_after_branch&#39;: latest_after_branch,
+        &#39;resume_from_A2&#39;: resumed,
+        &#39;remove_a1_from_resumed_state&#39;: removed,
+        &#39;read_A2_after_remove&#39;: a2_after_remove,
+        &#39;assertions&#39;: &#39;passed&#39;,
+    }
+
+if __name__ == &#39;__main__&#39;:
+    record = run()
+    data = json.dumps(record, ensure_ascii=False, indent=2) + &#39;\n&#39;
+    out = Path(__file__).resolve().with_name(&#39;receipt.json&#39;)
+    out.write_text(data, encoding=&#39;utf-8&#39;)
+    print(data, end=&#39;&#39;)
+</code></pre></details><details class="source-citation"><summary>运行记录 · receipt.json</summary><pre tabindex="0" aria-label="运行记录 · receipt.json" style="max-height:32rem;max-width:100%;overflow:auto"><code>{
+  &quot;environment&quot;: {
+    &quot;python&quot;: &quot;3.14.3&quot;,
+    &quot;platform&quot;: &quot;Windows-11-10.0.26300-SP0&quot;,
+    &quot;packages&quot;: {
+      &quot;langgraph&quot;: &quot;0.2.76&quot;,
+      &quot;langgraph-checkpoint&quot;: &quot;2.0.16&quot;,
+      &quot;langchain-core&quot;: &quot;0.3.41&quot;
+    }
+  },
+  &quot;scope&quot;: &quot;虚构消息；本地 InMemorySaver；无 LLM、外部请求、真实学生数据。&quot;,
+  &quot;initial_A1&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-051d-6675-8000-155fb58e8489&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      }
+    ]
+  },
+  &quot;student_corrected_A2&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0541-68a9-8002-48bd5fafd3a1&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;s2&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写反了，应该先减 5。&quot;
+      }
+    ]
+  },
+  &quot;other_thread_B1&quot;: {
+    &quot;thread&quot;: &quot;B&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-054e-6dd3-8001-f6f8ec2baf50&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-054c-6455-8000-87e47636728c&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=12。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      }
+    ]
+  },
+  &quot;branch_from_A1_same_id_A3&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0559-6670-8002-89fcf71fcbb7&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;更正：这一步有误，应先减 5。&quot;
+      }
+    ]
+  },
+  &quot;read_A1_again&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-051d-6675-8000-155fb58e8489&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      }
+    ]
+  },
+  &quot;read_A2_after_branch&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0541-68a9-8002-48bd5fafd3a1&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;s2&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写反了，应该先减 5。&quot;
+      }
+    ]
+  },
+  &quot;thread_only_latest_after_branch&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0559-6670-8002-89fcf71fcbb7&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;更正：这一步有误，应先减 5。&quot;
+      }
+    ]
+  },
+  &quot;resume_from_A2&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0566-6233-8003-52f65cb067c8&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0541-68a9-8002-48bd5fafd3a1&quot;,
+    &quot;next&quot;: [],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;s2&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写反了，应该先减 5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;r1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;已看到学生纠正。&quot;
+      }
+    ]
+  },
+  &quot;remove_a1_from_resumed_state&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-056f-6809-8004-1620965078fb&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0566-6233-8003-52f65cb067c8&quot;,
+    &quot;next&quot;: [],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;s2&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写反了，应该先减 5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;r1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;已看到学生纠正。&quot;
+      }
+    ]
+  },
+  &quot;read_A2_after_remove&quot;: {
+    &quot;thread&quot;: &quot;A&quot;,
+    &quot;checkpoint&quot;: &quot;1f203b15-0541-68a9-8002-48bd5fafd3a1&quot;,
+    &quot;parent_checkpoint&quot;: &quot;1f203b15-0520-6b59-8001-23f985174836&quot;,
+    &quot;next&quot;: [
+      &quot;resume_note&quot;
+    ],
+    &quot;messages&quot;: [
+      {
+        &quot;id&quot;: &quot;s1&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写下 3x=17+5。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;a1&quot;,
+        &quot;type&quot;: &quot;ai&quot;,
+        &quot;content&quot;: &quot;这一步是对的。&quot;
+      },
+      {
+        &quot;id&quot;: &quot;s2&quot;,
+        &quot;type&quot;: &quot;human&quot;,
+        &quot;content&quot;: &quot;我写反了，应该先减 5。&quot;
+      }
+    ]
+  },
+  &quot;assertions&quot;: &quot;passed&quot;
+}
+</code></pre></details><details class="source-citation"><summary>完整依赖 · requirements.lock</summary><pre tabindex="0" aria-label="完整依赖 · requirements.lock" style="max-height:32rem;max-width:100%;overflow:auto"><code>annotated-types==0.9.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.22
+jsonpatch==1.49
+jsonpointer==3.13
+langchain-core==0.3.41
+langgraph==0.2.76
+langgraph-checkpoint==2.0.16
+langgraph-sdk==0.1.74
+langsmith==0.3.45
+msgpack==1.2.4
+orjson==3.13.0
+packaging==24.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+PyYAML==6.0.5
+requests==2.34.2
+requests-toolbelt==1.0.0
+tenacity==9.2.1
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+zstandard==0.23.0
+</code></pre></details><details class="source-citation"><summary>本机安装文件的指纹 · package-evidence.json</summary><pre tabindex="0" aria-label="本机安装文件的指纹 · package-evidence.json" style="max-height:32rem;max-width:100%;overflow:auto"><code>{
+  &quot;langgraph&quot;: {
+    &quot;version&quot;: &quot;0.2.76&quot;,
+    &quot;files&quot;: [
+      {
+        &quot;path&quot;: &quot;langgraph/graph/message.py&quot;,
+        &quot;sha256&quot;: &quot;afc7f8e3ac4ac40036fb00233490d6f24cc59cd7fe1e410ba41053d37f699aaf&quot;
+      },
+      {
+        &quot;path&quot;: &quot;langgraph/pregel/__init__.py&quot;,
+        &quot;sha256&quot;: &quot;9452220882f78f07bd6000dfe4188bed7adc8c92a2a268d5993155d4cf3b9ac0&quot;
+      }
+    ]
+  },
+  &quot;langgraph-checkpoint&quot;: {
+    &quot;version&quot;: &quot;2.0.16&quot;,
+    &quot;files&quot;: [
+      {
+        &quot;path&quot;: &quot;langgraph/checkpoint/memory/__init__.py&quot;,
+        &quot;sha256&quot;: &quot;c0f92f65b90d9b697050345653c34a8784038a5597d62e068b83c70b5d6af49e&quot;
+      }
+    ]
+  },
+  &quot;langchain-core&quot;: {
+    &quot;version&quot;: &quot;0.3.41&quot;,
+    &quot;files&quot;: []
+  }
+}
+</code></pre></details></section><section class="section"><h2>精确出处</h2><ol class="listing"><li id="version"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/pyproject.toml#L1-L16">图和检查点包的版本声明</a></h3><p>libs/langgraph/pyproject.toml · L1–L16 · commit 2e36189c165c</p></li><li id="checkpoint-version"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/pyproject.toml#L1-L14">仓库中检查点包的版本声明</a></h3><p>libs/checkpoint/pyproject.toml · L1–L14 · commit 2e36189c165c</p></li><li id="lookup"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L90-L215">InMemorySaver 按线程、命名空间与检查点读取</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L90–L215 · commit 2e36189c165c</p></li><li id="save"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L300-L390">InMemorySaver 保存检查点及其父节点</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L300–L390 · commit 2e36189c165c</p></li><li id="update"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/pregel/__init__.py#L1040-L1390">update_state 读取原检查点并组织更新</a></h3><p>libs/langgraph/langgraph/pregel/__init__.py · L1040–L1390 · commit 2e36189c165c</p></li><li id="messages"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/graph/message.py#L145-L205">add_messages 按消息 ID 合并与删除</a></h3><p>libs/langgraph/langgraph/graph/message.py · L145–L205 · commit 2e36189c165c</p></li><li id="concurrent"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/langgraph/langgraph/channels/last_value.py#L25-L56">LastValue 对同一步多次更新报错</a></h3><p>libs/langgraph/langgraph/channels/last_value.py · L25–L56 · commit 2e36189c165c</p></li><li id="memory-only"><h3><a href="https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L20-L55">InMemorySaver 的调试用途</a></h3><p>libs/checkpoint/langgraph/checkpoint/memory/__init__.py · L20–L55 · commit 2e36189c165c</p></li></ol></section><div class="row"><button type="button" data-bookmark="cm-langgraph-source" aria-pressed="false">收藏</button><span class="feedback" role="status"></span></div><div data-quick-notes="cm-langgraph-source"><details class="annotation" data-annotation=""><summary>批注</summary><div data-comments></div><form><label>我的批注<textarea name="body" rows="3" maxlength="24000" required></textarea></label><div class="row">
+ <button type="submit">保存批注</button><button type="button" data-cancel-edit hidden>取消修改</button><button type="button" data-annotation-close>收起</button><span role="status"></span></div></form></details></div><section class="section" id="content-relations"><h2>接着读</h2><h3>哪些条目引用这里</h3><ul class="listing"><li><a href="/adonne/read/cm-corrected-checkpoint/">下次打开时，助教还记得这句纠正吗？</a><ul><li><a href="/adonne/read/cm-corrected-checkpoint/#restore">先找对线程，再找检查点</a></li><li><a href="/adonne/read/cm-corrected-checkpoint/#merge">更正一条消息，旧话会留下吗？</a></li><li><a href="/adonne/read/cm-corrected-checkpoint/#conflict">两位老师同时修改，会怎样？</a></li><li><a href="/adonne/read/cm-corrected-checkpoint/#runtime">真跑一次，助教会读到哪份记录？</a></li></ul></li></ul></section></div></div></div></main><footer><div class="shell"><span><a href="/adonne/">Adonné</a> <span data-site-version>V0.4.2</span></span><a href="/adonne/learning/#backup">数据备份</a></div></footer></body></html>

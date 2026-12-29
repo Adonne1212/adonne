@@ -1,0 +1,10 @@
+.ax-lab { background:#f8f5ea; border:1px solid #b8c4b6; border-radius:.6rem; padding:1rem; color:#203e36; }
+.ax-lab fieldset { border:0; padding:0; margin:1rem 0; min-width:0; }
+.ax-lab legend { font-weight:700; margin-bottom:.45rem; }
+.ax-lab button { background:#fffdf6; color:#214b3d; border:1px solid #537a69; border-radius:.35rem; min-height:2.7rem; padding:.45rem .7rem; margin:.2rem .3rem .2rem 0; font:inherit; cursor:pointer; }
+.ax-lab button[aria-pressed="true"] { background:#245e4b; color:white; }
+.ax-lab button:focus-visible { outline:3px solid #c45629; outline-offset:2px; }
+.ax-lab fieldset:disabled { opacity:.55; }
+.ax-lab fieldset:disabled button { cursor:not-allowed; }
+.ax-lab .ax-result { padding:.15rem .8rem; border-left:3px solid #b5522e; background:#fffdf6; overflow-wrap:anywhere; }
+.ax-lab .ax-result p { margin:.65rem 0; }
