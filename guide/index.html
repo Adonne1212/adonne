@@ -49,15 +49,15 @@
  <div class="case-more"><a class="story-next" href="#build">看看这句话什么时候送到 ↓</a>
  <a href="/adonne/reading/#stage-help">延伸阅读 · 选择帮助（6 组）</a></div>
  </section><section id="build"><h2><span>03</span> 提示发晚了怎么办？</h2>
- <p>给助教加一个<a href="/adonne/read/wait-for-submit/?path=draft#try">“我写完了”按钮</a>。这样一来，程序就知道哪一稿是学生打算交的。接着故意让网络慢一点。</p>
+ <p>给助教加一个<a href="/adonne/read/wait-for-submit/?path=draft#try">“我写完了”按钮</a>。这样一来，程序就知道哪一稿是学生打算交的。先把刚才那三段对话放在一边。另想一种情形，这回网络慢了几秒。</p>
    <ol class="case-log">
     <li><time>10:02:04</time><span>小林交了第一版，填的是 5 小时。助教开始准备提示。</span></li>
     <li><time>10:02:07</time><span>小林把答案改成 6 小时，又提交了一次。</span></li>
     <li><time>10:02:09</time><span>给第一版写的提示才送到。“还要加上第一小时。”</span></li>
    </ol>
    <p>这句话要是照常弹出来，小林会不会又添上 1 小时？换到<a href="/adonne/read/late-hint/?path=draft#queue">方砖题的回放</a>里，你可以让提示早到几秒，也可以让程序在显示前核对草稿。人家都画出对角线了，助教还在追问边长四尺行不行。</p>
-   <p>老师事后查记录，至少要分清提示何时生成、何时显示，以及这些时刻和学生改答案的先后。即便记录显示提示已出现，也还不知道小林有没有读、有没有理解。再看刚才的三种对话。根据你选的做法，老师收到的便条会这样写。</p>
-   <aside class="case-sheet case-note"><div><b>给接班老师的便条</b><a href="#decision">换一种问法 ↑</a></div>
+   <p>老师事后查记录，至少要分清提示何时生成、何时显示，以及这些时刻和学生改答案的先后。即便记录显示提示已出现，也还不知道小林有没有读、有没有理解。现在回到你刚才选的那段对话。下边是这次谈话留下的记录。</p>
+   <aside class="case-sheet case-note"><div><b>这次谁先开了口？</b><a href="#decision">换一种问法 ↑</a></div>
     <p data-choice="wait">小林在草稿上写了 5，助教没有插话。他自己说清了 5 指后来租的时间，交卷时写了 6 小时。</p>
     <p data-choice="ask">助教先问“5 指的是哪段时间”。小林随后把 5 解释为后来租的时间，自己把第一小时算了进去。</p>
     <p data-choice="tell">助教先提醒小林加上第一小时。小林算出了 6 小时。还不知道换一张价目表，他能不能自己找出该加的数。</p>
@@ -87,11 +87,27 @@
  <div class="case-more"><a class="story-next" href="#note">给下一位老师留句话 ↓</a>
  <a href="/adonne/reading/#stage-check">延伸阅读 · 检验学习（5 组）</a></div>
  </section>
- <div class="case-coda" id="note"><h2>回到草稿上的 5</h2><p>假如只许给下一位老师留一句话，你会写下什么？</p>
+ <div class="case-coda" id="note"><h2>回到草稿上的 5</h2>
+ <p>明天由另一位老师接着教小林。只写“答对了，6 小时”，他就看不出加上第一小时是谁先想到的。你会怎么写？</p>
+ <div class="draft-sheet" data-drafts hidden>
+  <label for="draft-choice">回看一段对话</label>
+  <select id="draft-choice" aria-label="选择要写便条的对话">
+   <option value="wait">先等他写完</option>
+   <option value="ask">问他“5 指的是哪段时间？”</option>
+   <option value="tell">提醒他加上第一小时</option>
+  </select>
+  <p data-recall="wait">你没有插话。小林自己说，5 是后来租的时间，还得算上头一个小时。</p>
+  <p data-recall="ask">你先问了“哪段时间”。小林说 5 是后来那一段，接着算出一共 6 小时。</p>
+  <p data-recall="tell">你提醒小林加上第一小时。他照着算了算，说“5 加 1，6 小时”。</p>
+  <label for="teacher-draft">给下一位老师的便条</label>
+  <textarea id="teacher-draft" rows="4" maxlength="500" autocomplete="off" aria-describedby="draft-info" placeholder="小林自己做了哪一步？下次你想听他解释什么？"></textarea>
+  <small id="draft-info">三段对话各留一张便条，暂存在当前标签页，不会上传。</small>
+  <div class="draft-tools"><button type="button" data-copy-note>复制便条</button><span role="status"></span></div>
+ </div>
  <details class="case-end-note"><summary>对照一下我留的便条</summary>
- <p data-choice="wait">“他自己分清了第一小时和后来的 5 小时，下次把起价改成含 10 页，听听他怎么解释。”</p>
- <p data-choice="ask">“我先问了 5 是哪段时间，下次别急着说‘哪段’，让他自己讲讲前 5 元买到了什么。”</p>
- <p data-choice="tell">“这次的加 1 是我说的，下次先请他自己圈出价目表里决定要加多少的那几个字。”</p></details>
+ <p data-choice="wait">“这次我没有插话，小林自己说 5 是后来租的时间，又算上了第一小时。下次换一道题，听听他怎么解释起价里含了什么。”</p>
+ <p data-choice="ask">“我先问了 5 指的是哪段时间，小林随后说是后来那一段，算出一共 6 小时。下次先听他自己讲讲，头一笔钱买到了什么。”</p>
+ <p data-choice="tell">“加上第一小时是我先提醒的，小林照着算出 6 小时。下次请他先圈出价目表里决定该加多少的那几个字。”</p></details>
  <section class="first-list" id="first"><p class="case-kicker">第一次来　/　四篇短读 · 约 13 分钟</p>
  <h2>换一道题，还能自己做吗？</h2>
  <ol><li><a href="/adonne/read/one-corner/?path=first"><small>01　读懂作答</small><strong>孔子说完“不悱不发”，又说了什么？</strong><span>纸上有四个孔。说对了数量，能指出每个孔在哪里吗？</span></a></li><li><a href="/adonne/read/fading-steps/?path=first"><small>02　选择帮助</small><strong>例题里的哪一步，先留给学生？</strong><span>把例题的末尾遮起来，看学生怎样接着算。</span></a></li><li><a href="/adonne/read/wait-for-submit/?path=first"><small>03　写进程序</small><strong>给助教加一个“我写完了”按钮</strong><span>让程序等一等，给学生留出自己改稿的机会。</span></a></li><li><a href="/adonne/read/practice-without-ai/?path=first"><small>04　检验学习</small><strong>练习打了勾，收起 AI 还能做对吗？</strong><span>把练习和独立测验逐题配对，看看练习时的对勾后来是否还在。</span></a></li></ol>
@@ -100,4 +116,4 @@
  <a href="/adonne/read/the-missing-hour/?path=pause#case">听听另外三个写下 5 的学生怎么说 →</a>
  <a href="/adonne/fieldwork/">换一张图，再当一次助教 →</a>
  <a href="/adonne/research/">查研究地图，比较九个问题的证据</a></div>
- </div></div></article></main><footer><div class="shell"><span><a href="/adonne/">Adonné</a> <span data-site-version>V0.5.0</span></span><a href="/adonne/#about">关于这份手记</a><a href="/adonne/learning/#backup">数据备份</a></div></footer></body></html>
+ </div></div></article></main><footer><div class="shell"><span><a href="/adonne/">Adonné</a> <span data-site-version>V0.5.1</span></span><a href="/adonne/#about">关于这份手记</a><a href="/adonne/learning/#backup">数据备份</a></div></footer></body></html>

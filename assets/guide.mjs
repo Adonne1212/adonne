@@ -2,26 +2,72 @@ const decision=document.getElementById('decision');
 const steps=Array.from(document.querySelectorAll('.case-body > section'));
 const toc=Array.from(document.querySelectorAll('.case-layout nav li a'));
 
-function reflect(){
-  const choice=decision.querySelector('input:checked').value;
-  for(const text of document.querySelectorAll('[data-choice]'))text.hidden=text.dataset.choice!==choice;
+const drafts=document.querySelector('[data-drafts]');
+const picker=drafts.querySelector('select');
+const field=drafts.querySelector('textarea');
+const copy=drafts.querySelector('[data-copy-note]');
+const feedback=drafts.querySelector('[role="status"]');
+const sample=document.querySelector('.case-end-note');
+const key='adonne-guide-choice';
+const radios=[...decision.querySelectorAll('input[name=help]')];
+const notes=new Map();
+function limited(){
+  document.getElementById('draft-info').textContent='浏览器没有开放暂存。离开本页前，请复制要保留的便条。';
 }
-const lastChoice='adonne-guide-choice';
-try{
-  if(location.hash==='#note'){
-    const remembered=sessionStorage.getItem(lastChoice);
-    const radio=[...decision.querySelectorAll('input')].find(input=>input.value===remembered);
-    if(radio)radio.checked=true;
+function remember(name,value){
+  try{sessionStorage.setItem(name,value);}catch{limited();}
+}
+let active='';
+function choose(choice){
+  const radio=radios.find(r=>r.value===choice)||radios[0];
+  radio.checked=true;
+  picker.value=radio.value;
+  if(active!==radio.value){
+    active=radio.value;
+    field.value=notes.get(active)||'';
+    feedback.textContent='';
+    sample.open=false;
   }
-}catch{}
-function sync(){
-  reflect();
-  try{sessionStorage.setItem(lastChoice,decision.querySelector('input:checked').value);}catch{}
+  for(const text of document.querySelectorAll('[data-choice],[data-recall]')){
+    text.hidden=(text.dataset.choice||text.dataset.recall)!==active;
+  }
+  copy.disabled=!field.value.trim();
+  remember(key,active);
 }
-decision.addEventListener('change',sync);
-window.addEventListener('pagehide',sync);
-window.addEventListener('pageshow',reflect);
-reflect();
+function restore(){
+  let choice=decision.querySelector('input:checked').value;
+  try{
+    choice=sessionStorage.getItem(key)||choice;
+    for(const r of radios){
+      const text=sessionStorage.getItem(key+'-'+r.value);
+      if(text!==null)notes.set(r.value,text.slice(0,field.maxLength));
+    }
+  }catch{limited();}
+  choose(choice);
+}
+decision.addEventListener('change',()=>choose(decision.querySelector('input:checked').value));
+picker.addEventListener('change',()=>choose(picker.value));
+field.addEventListener('input',()=>{
+  notes.set(active,field.value);
+  remember(key+'-'+active,field.value);
+  copy.disabled=!field.value.trim();
+  feedback.textContent='';
+});
+copy.addEventListener('click',async()=>{
+  const choice=active,text=field.value;
+  try{
+    await navigator.clipboard.writeText(text);
+    if(choice===active&&field.value===text)feedback.textContent='已复制';
+  }catch{
+    if(choice===active&&field.value===text){
+      field.focus();field.select();
+      feedback.textContent='已选中，请手动复制';
+    }
+  }
+});
+restore();
+window.addEventListener('pageshow',event=>{if(event.persisted)restore();});
+drafts.hidden=false;
 
 const bills=document.querySelector('[data-bills]');
 const response=bills.querySelector('[role="status"]');

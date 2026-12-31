@@ -569,3 +569,6 @@ th{background:#dde6d6;color:var(--ink)}
 .further[open] summary{margin-bottom:1rem}
 footer .shell{flex-wrap:wrap;gap:.8rem 1.3rem}
 @media(max-width:480px){footer .shell>span{flex:0 0 100%}}
+
+.search-start{color:var(--mute);font-size:.98rem;line-height:2;margin:1rem 0}
+.search-start a{display:inline-block;margin-right:1.2rem}

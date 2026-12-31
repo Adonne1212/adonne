@@ -20,8 +20,12 @@ export function findPassage(entry,terms){
     let left=Math.max(0,(positions.length?Math.min(...positions):0)-25);
     const cut=plain.slice(left,left+25).search(/[。！？]/u);
     if(left>0&&cut!==-1)left+=cut+1;
-    const right=left+96;
-    const snippet=(left?'…':'')+plain.slice(left,right)+(right<plain.length?'…':'');
+    const limit=Math.min(left+115,plain.length);
+    const stop=plain.slice(left,limit).match(/[。！？](?![\s\S]*[。！？])/u);
+    const right=stop&&stop.index>=Math.max(35,...positions.map(p=>p-left))?left+stop.index+1:limit;
+    const excerpt=plain.slice(left,right).trim().replace(/\s+([，。！？、）])/gu,'$1');
+    const snippet=(left&&!/[。！？]/u.test(plain[left-1])?'…':'')+excerpt+
+      (right<plain.length&&!/[。！？]$/u.test(excerpt)?'…':'');
     best={id:section.id,title:section.title,snippet:plain?snippet:section.title};
     weight=value;
   }
@@ -31,6 +35,14 @@ export function findPassage(entry,terms){
 // Routes for questions a reader might ask before learning the specialist terms.
 // An exact title still wins. Filtering always runs before these suggestions.
 const questions=[
+ [/^(?:用)?(?:ai|智能体|人工智能|教育智能体|ai助教|智能助教|ai老师)(?:来|做|帮助学生)?(?:辅导|教学|学习|教学生|上课|答疑)?(?:到底|真的|是否|有)?(?:有效果|有效|有用|有帮助|效果如何|效果怎么样|能提高成绩|能帮助学习|能帮学生学会)(?:吗|么)?$/, '辅导效果',['tutor-comparison','practice-without-ai','guided-check'],['对照','测验']],
+ [/^(?:脑科学|神经科学|大脑|人脑)(?:和|与|跟|及)(?:ai|人工智能|大模型|模型)(?:的)?(?:可解释性)?(?:有什么关系|有何关系|有什么联系|有什么不同|是一回事吗|一样吗)?$|^(?:ai|人工智能)(?:的)?可解释性$/, '人脑和模型',['brain-and-circuit','what-probes-read','quiet-hand'],['大脑','模型']],
+ [/^(?:ai|智能体|人工智能|教育智能体|ai助教)(?:会|能|可以|是否会|能不能)?(?:取代|代替|替代|帮助|辅助)(?:老师|教师|辅导员)(?:吗|么)?$|^(?:教师|老师|人机)(?:和ai)?(?:如何|怎么)?(?:合作|协作|分工)$/, '教师与助教分工',['tutor-copilot-handoff','tr-alert-followup','oversight-moment'],['建议','教师']],
+ [/^(?:(?:如何|怎么)?(?:防止|避免|减少)?(?:学生|孩子)?(?:过度|太)?依赖(?:上)?(?:ai|提示|助教)(?:了|怎么办)?|(?:学生|孩子)?(?:是|真的)?学会了?还是(?:照着做|抄的|抄答案|照抄|猜的)|(?:关掉|离开|不用|没有)ai(?:后|就)?(?:还会吗|不会了|不会做了|能做吗))$/, '独立完成',['practice-without-ai','fading-steps','guided-check'],['独立','练习']],
+ [/^(?:ai|助教|智能体|ai助教)?(?:总是|提前|过早|老是)?(?:打断学生|打断思路|提示迟到|提示来晚了|提示太早|抢答|学生还没写完)(?:怎么办|了)?$/, '提示与草稿',['wait-for-submit','late-hint','two-pauses'],['草稿','提交']],
+ [/^(?:本地(?:运行|部署)(?:的)?(?:ai|模型|助教)?|学生(?:的)?(?:数据|隐私|作业|草稿)|学习数据)(?:还|会不会|会|是否会|怎么|如何)?(?:上传|外发|泄露|保护|安全吗|离开设备|传出去|联网)(?:吗|么)?$/, '学生数据去向',['ed-local-boundary','oversight-moment'],['设备','草稿']],
+ [/^(?:(?:怎么|怎样|如何|什么时候|多久|隔多久)(?:安排|再|应该)?复习|复习间隔|间隔多久复习|如何防止遗忘|隔天就忘了)(?:最有效|比较好|最好|一次|才好)?$/, '复习间隔',['two-intervals','recall-delay'],['间隔','复习']],
+ [/^(?:如何|怎么|怎样)?(?:查证|检查|核实|核对|验证)(?:ai|助教|模型)?(?:给出|回答|说|提供)?的?(?:引用|回答|出处|解释|来源)(?:是否可靠|对不对|是真的吗)?$/, '核对解释',['gt-check-the-claim','reasons-under-pressure'],['引用','出处']],
  [/^(?:学生|孩子|他|她)?(?:答错|做错|写错|算错)(?:题|答案)?(?:了)?(?:怎么办|怎么教|怎么帮|怎么提示|要不要提示|后给提示)?$/, '答错后的帮助',['ag-wait-or-ask','the-missing-hour','help-tutor-timing'],['答错','错解']],
  [/^(?:(?:什么时候|何时|要不要|该不该|应该何时|何时应该)(?:该|可以|应该)?(?:主动)?(?:给|给学生|给孩子|提供|显示|发出)?(?:提示|帮助|提醒)|(?:给|提供)?(?:提示|帮助|提醒)(?:的)?(?:时机|时间)|自动提示|按需提示|学生卡住了怎么办)$/, '提示时机',['ag-wait-or-ask','two-pauses','help-tutor-timing','late-hint'],['按需提示','自动提示','答错']],
  [/^(?:学生|孩子)?(?:不愿意|不想|不敢|不会|从不|不|怎么|如何|主动|不主动)(?:主动)?(?:求助|开口|问问题|提问)(?:怎么办|时|了)?$/, '学生怎样求助',['sr-ask-or-pause','ag-wait-or-ask','sr-real-choice'],['求助','按需']],
@@ -40,6 +52,15 @@ const questions=[
  [/^(?:教育智能体|教学智能体|教学agent)$/, '教育智能体入门',['rental-case','help-decisions','mind-and-machine','writing-a-tutor'],['教育智能体']],
  [/^(?:学生|助教)?(?:记错了|记错|下次还记得吗|跨次记忆|记忆恢复|怎么记住学生)$/, '恢复学习记录',['cm-corrected-checkpoint','persistent-goal-runtime','last-line'],['恢复','检查点']]
 ];
+// The selected section belongs to the named article, independent of its rank.
+const startingPoints={
+ 'ag-wait-or-ask':'after-error','practice-without-ai':'two-lines','tutor-comparison':'alternative',
+ 'cm-corrected-checkpoint':'restore','brain-and-circuit':'letter','late-hint':'queue',
+ 'wait-for-submit':'try','tutor-copilot-handoff':'handoff','tr-alert-followup':'classroom',
+ 'tr-noticing-the-analogy':'after-hint','ed-local-boundary':'payload','oversight-moment':'denominator',
+ 'two-intervals':'gaps','recall-delay':'delay','gt-check-the-claim':'audit','sr-ask-or-pause':'decision',
+ 'fading-steps':'fade','guided-check':'paper','what-probes-read':'contrast'
+};
 export function searchSuggestions(value){
  const query=compact(value);
  const terms=['答错','求助','提示','课堂','测验','迁移','记忆','智能体','脑科学','作业','反馈','模型','复习','学习','知识追踪','注意力','讲解'];
@@ -80,7 +101,10 @@ export function searchCatalog(entries,topics,{q='',topic='',type='',source=''}={
       score=1;reason='多处匹配';
     }else continue;
     const focus=rank>=0?intent[3]:terms;
-    rows.push({entry,score,reason,passage:findPassage(entry,focus)});
+    const start=rank>=0&&entry.sections?.find(s=>s.id===startingPoints[entry.id]);
+    const passage=start?{id:start.id,title:start.title,snippet:entry.summary}:findPassage(entry,focus);
+    if(rank>=0&&passage&&entry.summary)passage.snippet=entry.summary;
+    rows.push({entry,score,reason,passage});
   }
   return rows.sort((a,b)=>b.score-a.score);
 }

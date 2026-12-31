@@ -199,3 +199,21 @@
  .gateways a{padding-inline:.55rem}
 }
 @media print{.first-go,.case-more{display:none}}
+
+/* Notes and research readings */
+.draft-sheet{margin:1.25rem 0;padding:clamp(.9rem,3vw,1.55rem);background:#f0efe4;border-block:1px solid var(--line)}
+.draft-sheet label{display:block;color:var(--deep);font-weight:650;margin-bottom:.45rem}
+.draft-sheet textarea,.draft-sheet select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;font-size:1rem;background:var(--white);line-height:1.8;padding:.6rem;border:1px solid #899d92;color:var(--deep)}
+.draft-sheet textarea{resize:vertical;display:block;margin-bottom:.5rem}
+.draft-sheet small{display:block;color:var(--mute);font-size:.91rem;line-height:1.65}
+.draft-tools{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.85rem;font-size:.95rem}
+.draft-tools button:disabled{opacity:.55;cursor:default}
+.research-thread[id]{scroll-margin-top:5rem}
+.prose .evidence-focus{border-left:2px solid var(--red);padding:.3rem 1.05rem;margin:1.12rem 0 1.6rem;color:var(--mute);font-size:1rem;line-height:1.8}
+.prose .evidence-focus a{font-weight:650;color:var(--red)}
+.prose .evidence-focus p{margin:.25rem 0 0}
+.evidence-end{font-size:1rem;line-height:1.8}
+@media print{.draft-tools,.evidence-end{display:none}}
+
+.prose .evidence-end .reading-next{background:none;color:var(--deep);text-decoration:underline;text-underline-offset:.22em;padding:.5rem 0;margin:0;min-height:0}
+.prose .evidence-end .reading-next:hover{color:var(--red)}

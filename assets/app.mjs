@@ -37,6 +37,8 @@ function search() {
       get('[data-results]',root).replaceChildren();
       return;
     }
+    const examples=get('[data-search-start]',root);
+    if(examples)examples.hidden=Object.values(values).some(v=>v.trim());
     const rows=searchCatalog(allContent,topics,values);
     get('[data-matches]',root).textContent=rows.length?'找到 '+rows.length+' 个条目':'没有匹配结果';
     list(get('[data-results]',root),rows,({entry,reason,passage})=>{
