@@ -1,5 +1,5 @@
-import {searchCatalog} from './search.mjs';
-import {allContent,topics,basePath} from './catalog.mjs';
+import {searchCatalog} from './search.mjs?v=0.5.2';
+import {allContent,topics,basePath} from './catalog.mjs?v=0.5.2';
 const dialog=document.querySelector('#finder'), field=dialog.querySelector('input');
 const results=dialog.querySelector('[data-quick-hits]');
 const openSearch=()=>{dialog.showModal();field.focus();field.select()};
@@ -54,7 +54,7 @@ field.addEventListener('input',()=>{
  more.href=basePath+'/search/'+(q?'?'+new URLSearchParams({q}):'');
  more.textContent=hits.length?'查看全部 '+hits.length+' 项结果':'打开完整搜索';
 });
-if(document.querySelector('.reading-hall'))import('./reading-desk.mjs');
+if(document.querySelector('.reading-hall'))import('./reading-desk.mjs?v=0.5.2');
 const article=document.querySelector('[data-reading-id]');
 if(article){
  const links=[...document.querySelectorAll('.toc ol a')];

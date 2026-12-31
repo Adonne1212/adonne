@@ -1,12 +1,12 @@
-import {basePath} from './catalog.mjs';
-import {bookmarkView} from './experiments/bookmark-review-view.mjs';
-import {model,trace} from './runtime.mjs';
-import {bktView} from './experiments/bkt-view.mjs';
-import {budget,evaluateBudget,validBudget} from './experiments/budget.mjs';
-import {frame,pairs,outcomes,snapshot as stepSnapshot} from './experiments/step-replay.mjs';
-import {graphs,hintLevels,denominators,branchResponse,branchSnapshot,hintBranches} from './experiments/hint-branches.mjs';
-import {cases,strategies,intervention,interventionSnapshot} from './experiments/intervention.mjs';
-import {experiments,replayable} from './experiments/registry.mjs';
+import {basePath} from './catalog.mjs?v=0.5.2';
+import {bookmarkView} from './experiments/bookmark-review-view.mjs?v=0.5.2';
+import {model,trace} from './runtime.mjs?v=0.5.2';
+import {bktView} from './experiments/bkt-view.mjs?v=0.5.2';
+import {budget,evaluateBudget,validBudget} from './experiments/budget.mjs?v=0.5.2';
+import {frame,pairs,outcomes,snapshot as stepSnapshot} from './experiments/step-replay.mjs?v=0.5.2';
+import {graphs,hintLevels,denominators,branchResponse,branchSnapshot,hintBranches} from './experiments/hint-branches.mjs?v=0.5.2';
+import {cases,strategies,intervention,interventionSnapshot} from './experiments/intervention.mjs?v=0.5.2';
+import {experiments,replayable} from './experiments/registry.mjs?v=0.5.2';
 
 function stepper(ui,move){
   const previous=ui.get('[data-prev]'),next=ui.get('[data-next]');

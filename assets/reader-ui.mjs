@@ -1,8 +1,8 @@
-import {personal} from './personal.mjs';
-import {byId} from './catalog.mjs';
-import {get,all,status,resolveAnchor,anchorLink} from './ui.mjs';
-import {connectEvidenceReturn,preserveEvidence} from './reading-navigation.mjs';
-import {mountAnnotations} from './annotations-ui.mjs';
+import {personal} from './personal.mjs?v=0.5.2';
+import {byId} from './catalog.mjs?v=0.5.2';
+import {get,all,status,resolveAnchor,anchorLink} from './ui.mjs?v=0.5.2';
+import {connectEvidenceReturn,preserveEvidence} from './reading-navigation.mjs?v=0.5.2';
+import {mountAnnotations} from './annotations-ui.mjs?v=0.5.2';
 
 const hash=()=>location.hash.slice(1);
 export function mountReading(article) {

@@ -1,4 +1,4 @@
-import {rankCandidates,graphReading,auditCitations,thresholdResults} from './gt-model.mjs';
+import {rankCandidates,graphReading,auditCitations,thresholdResults} from './gt-model.mjs?v=0.5.2';
 
 const fmt=n=>Number(n.toFixed(3)).toString();
 const number=(name,label,value)=>`<label>${label}<input name="${name}" type="number" min="0" max="10000" step="any" value="${value}"></label>`;

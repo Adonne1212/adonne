@@ -1,4 +1,4 @@
-import {canonical} from '../json-data.mjs';
+import {canonical} from '../json-data.mjs?v=0.5.2';
 
 export const budget = {
   id:'context-budget-lab',

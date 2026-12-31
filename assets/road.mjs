@@ -70,7 +70,7 @@ export function progressFor(ids,progress){
  return {done,resume,state};
 }
 if(typeof document!=='undefined'&&document.querySelector('[data-road-return]')){
- import('./personal.mjs').then(({personal})=>{
+ import('./personal.mjs?v=0.5.2').then(({personal})=>{
   const entries=[...document.querySelectorAll('[data-road-read]')];
   const box=document.querySelector('[data-road-return]');
   function update(){

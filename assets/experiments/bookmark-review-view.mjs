@@ -1,4 +1,4 @@
-import {policies, initialInput, specimen, execute, matches, checkpoint, bookmarkReview} from './bookmark-review.mjs';
+import {policies, initialInput, specimen, execute, matches, checkpoint, bookmarkReview} from './bookmark-review.mjs?v=0.5.2';
 
 export function bookmarkMarkup({label, options}) {
   const choose = (title, key, items) => label(title, '<select data-review="'+key+'">'+options(items)+'</select>');

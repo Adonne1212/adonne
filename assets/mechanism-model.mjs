@@ -1,4 +1,4 @@
-import {groups, observe} from './experiments/bkt.mjs';
+import {groups, observe} from './experiments/bkt.mjs?v=0.5.2';
 
 export function moodleScores(penalty, stage = 2) {
   return {

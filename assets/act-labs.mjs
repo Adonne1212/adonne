@@ -1,4 +1,4 @@
-import {advance,replan,initialWrite,writeStep,evaluateText} from './act-model.mjs';
+import {advance,replan,initialWrite,writeStep,evaluateText} from './act-model.mjs?v=0.5.2';
 const figures={
  'act-observe-loop':()=>`<div data-act-lab="loop"><p>先查题库，再生成草稿，最后试着提交。观察行动是否获得授权。</p><div class="act-controls"><button type="button" data-step="query">查询题库</button><button type="button" data-step="draft">生成草稿</button><button type="button" data-step="submit">尝试提交</button></div><p role="status" aria-live="polite" data-result>尚未查询。</p><ol data-log aria-label="本次行动记录"></ol></div><figcaption>本站虚构的本地状态。提交被权限规则挡住，不连接题库。</figcaption>`,
  'act-replan':()=>`<div data-act-lab="plan"><p>B 暂不可用。选择一种安排后核对题数、时间和可用状态。</p><label>安排<select data-choice><option value="original">保留 A、B、C</option><option value="replace">用 D 替换 B</option><option value="drop">先只保留 A、C</option></select></label><button type="button" data-check>检查草稿</button><p role="status" aria-live="polite" data-result>尚未检查。</p></div><figcaption>A、B、C 分别需 4、6、5 分钟；替代题 D 需 4 分钟。B 暂不可用，D 的难度尚未核实。</figcaption>`,

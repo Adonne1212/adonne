@@ -1,4 +1,4 @@
-import {summarizePlan,checkEvidence,choiceSummary,helpReply,handoffText} from './sr-model.mjs';
+import {summarizePlan,checkEvidence,choiceSummary,helpReply,handoffText} from './sr-model.mjs?v=0.5.2';
 
 export const srFigures={
  'sr-plan-revision':()=>`<div data-sr-lab="plan" class="sr-lab"><p>把剩下的 20 分钟分配给这三件事。调整之后，也可手动标记自己准备完成的项目。</p>

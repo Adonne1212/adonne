@@ -1,4 +1,4 @@
-import {checkGraph,checkDifference,checkReasons,checkTransfer} from './le-model.mjs';
+import {checkGraph,checkDifference,checkReasons,checkTransfer} from './le-model.mjs?v=0.5.2';
 
 // Each fragment sits inside the site's existing figure. All values and feedback are local examples.
 const figures={

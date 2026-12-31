@@ -1,4 +1,4 @@
-import {tasks,labels,evidenceLabels,controls,replay,sampleAttempts,runChecks} from './tutor-policy.mjs';
+import {tasks,labels,evidenceLabels,controls,replay,sampleAttempts,runChecks} from './tutor-policy.mjs?v=0.5.2';
 const modeButtons=(options,selected,label,hook)=>`<div class="fn-options" role="group" aria-label="${label}">${options.map((value,i)=>`<button type="button" data-${hook}="${i}" aria-pressed="${selected===i}">${value}</button>`).join('')}</div>`;
 const note=description=>`<figcaption>${description} 本页执行的是几条写明的规则，未连接在线模型。</figcaption>`;
 const answerBox=()=>`<div class="assistant-says" aria-live="polite" aria-atomic="true"><span data-tutor-label></span><p data-tutor-message></p><small data-tutor-note></small></div>`;

@@ -1,6 +1,6 @@
-import {personal} from './personal.mjs';
-import {allContent,topics} from './catalog.mjs';
-import {searchCatalog} from './search.mjs';
+import {personal} from './personal.mjs?v=0.5.2';
+import {allContent,topics} from './catalog.mjs?v=0.5.2';
+import {searchCatalog} from './search.mjs?v=0.5.2';
 
 const hall=document.querySelector('.reading-hall');
 const sections=Array.from(hall.querySelectorAll('[data-collection]'));

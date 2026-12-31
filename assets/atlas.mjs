@@ -1,6 +1,6 @@
-import {countAttempts} from "./attempts.mjs";
-import {searchCatalog} from './search.mjs';
-import {allContent,topics} from './catalog.mjs';
+import {countAttempts} from "./attempts.mjs?v=0.5.2";
+import {searchCatalog} from './search.mjs?v=0.5.2';
+import {allContent,topics} from './catalog.mjs?v=0.5.2';
 const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s);
 function mark(el,v){el.setAttribute('aria-current',String(v))}
 if(one('.wayfinder')){
@@ -165,7 +165,7 @@ for(const box of all('[data-scores]')){
  box.lastElementChild.innerHTML='<table><thead><tr><th>三次试验均值</th><th>DKT</th><th>DKT+</th></tr></thead><tbody>'+[['平均波动 w₁',a,b],['下一题 AUC',x,y]].map(([t,p,q])=>'<tr><th>'+t+'</th><td>'+p.toFixed(4)+'</td><td>'+q.toFixed(4)+'</td></tr>').join('')+'</tbody></table><b>波动减小，下一题的排序指标'+(y>x?'上升':'下降')+'了 '+Math.abs(y-x).toFixed(4)+'。</b>';
  };select.onchange=draw;draw()
 }
-import {branchResponse,graphs} from './experiments/hint-branches.mjs';
+import {branchResponse,graphs} from './experiments/hint-branches.mjs?v=0.5.2';
 for(const group of all('[data-try]')){
  const buttons=[...group.children], output=group.nextElementSibling;
  function change(i){
@@ -223,7 +223,7 @@ if(one('.scope')){
  one('[data-station=intervention-lab] [data-reset]').addEventListener('click',()=>{range.value=1;read()});
  read();
 }
-import {cases} from './experiments/intervention.mjs';
+import {cases} from './experiments/intervention.mjs?v=0.5.2';
 for(const box of all('[data-lens]')){
  const buttons=[...box.children],out=box.nextElementSibling;
  function show(btn){

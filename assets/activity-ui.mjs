@@ -1,6 +1,6 @@
-import {personal} from './personal.mjs';
-import {emptyReflection,reflectionFields,reflectionId,updateReflection,validReflectionState} from './reflection.mjs';
-import {fmt,now,status} from './ui.mjs';
+import {personal} from './personal.mjs?v=0.5.2';
+import {emptyReflection,reflectionFields,reflectionId,updateReflection,validReflectionState} from './reflection.mjs?v=0.5.2';
+import {fmt,now,status} from './ui.mjs?v=0.5.2';
 
 function loadDraft(key){
   try{return JSON.parse(sessionStorage.getItem(key));}catch{return null;}

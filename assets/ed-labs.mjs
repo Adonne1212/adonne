@@ -1,4 +1,4 @@
-import {dataPath,memoryBudget,timeline,quantization} from './ed-model.mjs';
+import {dataPath,memoryBudget,timeline,quantization} from './ed-model.mjs?v=0.5.2';
 const pctLabel=v=>Number(v.toFixed(3)).toString();
 const slider=(name,label,min,max,step,value,unit)=>`<label>${label} <output data-ed-value="${name}">${value} ${unit}</output><input type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
 const out=html=>`<div class="ed-result" role="status" aria-live="polite">${html}</div>`;
