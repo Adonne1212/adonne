@@ -47,7 +47,7 @@ field.addEventListener('input',()=>{
   const row=document.createElement('a'),kind=document.createElement('span');
   const inBody=score===1&&passage;
   kind.textContent=entry.kind||entry.displayType;row.href=entry.url+(inBody?'#'+passage.id:'');
-  row.append(kind,(entry.directoryTitle||entry.formalTitle||entry.title)+(inBody?' · '+passage.title:''));results.append(row);
+  row.append(kind,(entry.formalTitle||entry.title)+(inBody?' · '+passage.title:''));results.append(row);
  }
  if(q&&!hits.length)results.textContent='没有匹配项。换个术语或试试简称。';
  const more=dialog.querySelector('.find-full');
@@ -103,4 +103,11 @@ if(article){
   pending=false;
  };
  window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(draw)}},{passive:true});window.addEventListener('resize',draw);window.addEventListener('pageshow',()=>{lastSection=null;draw()});draw();
+}
+
+const about=document.getElementById('about');
+if(about){
+ const reveal=()=>{if(location.hash==='#about'){about.open=true;about.scrollIntoView({block:'start'});}};
+ window.addEventListener('hashchange',reveal);
+ reveal();
 }

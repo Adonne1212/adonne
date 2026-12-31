@@ -6,7 +6,20 @@ function reflect(){
   const choice=decision.querySelector('input:checked').value;
   for(const text of document.querySelectorAll('[data-choice]'))text.hidden=text.dataset.choice!==choice;
 }
-decision.addEventListener('change',reflect);
+const lastChoice='adonne-guide-choice';
+try{
+  if(location.hash==='#note'){
+    const remembered=sessionStorage.getItem(lastChoice);
+    const radio=[...decision.querySelectorAll('input')].find(input=>input.value===remembered);
+    if(radio)radio.checked=true;
+  }
+}catch{}
+function sync(){
+  reflect();
+  try{sessionStorage.setItem(lastChoice,decision.querySelector('input:checked').value);}catch{}
+}
+decision.addEventListener('change',sync);
+window.addEventListener('pagehide',sync);
 window.addEventListener('pageshow',reflect);
 reflect();
 

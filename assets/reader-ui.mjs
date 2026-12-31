@@ -7,13 +7,17 @@ import {mountAnnotations} from './annotations-ui.mjs';
 const hash=()=>location.hash.slice(1);
 export function mountReading(article) {
   const articleId=article.dataset.readingId;
-  const template=article.querySelector('template[data-path-end]');
-  if(template && location.search==='?path='+template.dataset.pathEnd){
+  const first=location.search==='?path=first'&&article.querySelector('template[data-first-end]');
+  const template=first||article.querySelector('template[data-path-end]');
+  if(first || (template && location.search==='?path='+template.dataset.pathEnd)){
     const end=article.querySelector('#reading-end');
     end.replaceChildren(template.content.cloneNode(true));
-    end.setAttribute('aria-label','串读导航');
+    const issue=article.querySelector('.reading-context .issue-place');
+    if(issue)issue.hidden=true;
+    end.setAttribute('aria-label',first?'短读导航':'串读导航');
+    if(first)end.querySelector('.reading-next').rel='next';
     for(const anchor of end.querySelectorAll('[data-path-direction]'))anchor.rel=anchor.dataset.pathDirection;
-    article.querySelector('[data-order]').replaceChildren(article.querySelector('template[data-path-heading]').content.cloneNode(true));
+    article.querySelector('[data-order]').replaceChildren(article.querySelector(first?'template[data-first-heading]':'template[data-path-heading]').content.cloneNode(true));
   }
   const picker=article.querySelector('[data-typeset]');
   if(picker){

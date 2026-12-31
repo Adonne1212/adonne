@@ -1,5 +1,5 @@
 import {mountArchaeology} from './archaeology-ui.mjs';
-import {searchCatalog} from './search.mjs';
+import {searchCatalog,searchSuggestions} from './search.mjs';
 import {allContent,byId,topics} from './catalog.mjs';
 import {mountActivity} from './activity-ui.mjs';
 import {mountReading} from './reader-ui.mjs';
@@ -42,7 +42,7 @@ function search() {
     list(get('[data-results]',root),rows,({entry,reason,passage})=>{
       const title=el('h3');
       const link=asset(entry.id);
-      link.textContent=entry.directoryTitle||entry.title;
+      link.textContent=entry.title;
       title.append(link);
       const meta=[entry.kind||entry.displayType,entry.sourceMeta].filter(Boolean).join(' · ');
       const elements=[title,el('p',meta,'listing-meta')];
@@ -53,7 +53,20 @@ function search() {
       } else elements.push(el('p',entry.summary,'result-summary'));
       if(reason)elements.push(el('p',reason,'search-match'));
       return elements;
-    },'试试其他关键词，或清除筛选。');
+    },'试试更短的关键词，或清除筛选。');
+    if(!rows.length){
+      const box=get('[data-results]',root);
+      const options=searchSuggestions(values.q).filter(q=>searchCatalog(allContent,topics,{...values,q}).length);
+      if(options.length){
+        const line=el('p','换个问法　');
+        for(const q of options){
+          const a=el('a',q),url=new URL(location.href);
+          url.searchParams.set('q',q);a.href=url.href;
+          line.append(a,'　');
+        }
+        box.append(line);
+      }
+    }
   }
   form.addEventListener('input',()=>render(true));
   form.addEventListener('submit',event=>{event.preventDefault();render(true);});

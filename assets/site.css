@@ -564,3 +564,8 @@ th{background:#dde6d6;color:var(--ink)}
   .decision-comparison tr>:first-child{width:auto}
   .decision-comparison .decision-label{display:block;color:var(--deep);font-weight:650}
 }
+
+.further summary{cursor:pointer;color:var(--deep);font-weight:600;line-height:1.75}
+.further[open] summary{margin-bottom:1rem}
+footer .shell{flex-wrap:wrap;gap:.8rem 1.3rem}
+@media(max-width:480px){footer .shell>span{flex:0 0 100%}}
