@@ -1,6 +1,6 @@
-import {boundedJson,parseBackup,canonical,backupLimit} from './json-data.mjs?v=0.5.2';
-import {validReflection} from './reflection.mjs?v=0.5.2';
-import {experiments} from './experiments/registry.mjs?v=0.5.2';
+import {boundedJson,parseBackup,canonical,backupLimit} from './json-data.mjs?v=0.5.3';
+import {validReflection} from './reflection.mjs?v=0.5.3';
+import {experiments} from './experiments/registry.mjs?v=0.5.3';
 
 export const storageKey='adonne.personal.v4';
 export const previousKey='adonne.personal.v3';

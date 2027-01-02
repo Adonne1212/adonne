@@ -1,4 +1,4 @@
-import {guessRates,observe,percent,bkt,bktSnapshot} from './bkt.mjs?v=0.5.2';
+import {guessRates,observe,percent,bkt,bktSnapshot} from './bkt.mjs?v=0.5.3';
 
 export function bktView(ui,state,changed){
   let answer='correct';

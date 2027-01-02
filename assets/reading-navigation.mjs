@@ -1,5 +1,5 @@
-import {byId,basePath} from './catalog.mjs?v=0.5.2';
-import {all,get,resolveAnchor} from './ui.mjs?v=0.5.2';
+import {byId,basePath} from './catalog.mjs?v=0.5.3';
+import {all,get,resolveAnchor} from './ui.mjs?v=0.5.3';
 
 function hasRoute(entry,query){
   return !!entry&&((entry.firstRead&&query==='?path=first')||

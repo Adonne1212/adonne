@@ -1,10 +1,10 @@
-import {personal,kinds,states,merge,prepareImport,compatibleV2,reviseNote,schemaVersion} from './personal.mjs?v=0.5.2';
-import {activityAnchor} from './reflection.mjs?v=0.5.2';
-import {backupLimit} from './json-data.mjs?v=0.5.2';
-import {experiments,replayable} from './experiments/registry.mjs?v=0.5.2';
-import {byId} from './catalog.mjs?v=0.5.2';
-import {readingReturn as validateReadingReturn} from './reading-navigation.mjs?v=0.5.2';
-import {get,all,now,fmt,id,params,el,a,status,list,owned,asset,recent,sectionTitle,progressLink,noteLink,saveError,readError,resolveAnchor,anchorLink} from './ui.mjs?v=0.5.2';
+import {personal,kinds,states,merge,prepareImport,compatibleV2,reviseNote,schemaVersion} from './personal.mjs?v=0.5.3';
+import {activityAnchor} from './reflection.mjs?v=0.5.3';
+import {backupLimit} from './json-data.mjs?v=0.5.3';
+import {experiments,replayable} from './experiments/registry.mjs?v=0.5.3';
+import {byId} from './catalog.mjs?v=0.5.3';
+import {readingReturn as validateReadingReturn} from './reading-navigation.mjs?v=0.5.3';
+import {get,all,now,fmt,id,params,el,a,status,list,owned,asset,recent,sectionTitle,progressLink,noteLink,saveError,readError,resolveAnchor,anchorLink} from './ui.mjs?v=0.5.3';
 
 const describe=note=>kinds[note.kind]+(note.status?' · '+states[note.status]:'');
 

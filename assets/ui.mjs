@@ -1,4 +1,4 @@
-import {byId,basePath} from './catalog.mjs?v=0.5.2';
+import {byId,basePath} from './catalog.mjs?v=0.5.3';
 export const get=(selector,root=document)=>root.querySelector(selector);
 export const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
 export const now=()=>new Date().toISOString();

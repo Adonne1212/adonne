@@ -1,4 +1,4 @@
-import {makeCorpus,pairCounts,mergeMostFrequent,tokenCount,attention,sample,trainingStep,hintProbabilities} from './lm-model.mjs?v=0.5.2';
+import {makeCorpus,pairCounts,mergeMostFrequent,tokenCount,attention,sample,trainingStep,hintProbabilities} from './lm-model.mjs?v=0.5.3';
 const n=v=>Number(v.toFixed(3)).toString();
 const pct=v=>(100*v).toFixed(1)+'%';
 const slider=(name,label,min,max,step,value)=>`<label>${label} <output data-lm-value="${name}">${value}</output><input type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;

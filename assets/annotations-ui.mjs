@@ -1,5 +1,5 @@
-import {personal,reviseNote} from './personal.mjs?v=0.5.2';
-import {all,el,get,id,now,params,readError,resolveNoteAnchor,saveError,status} from './ui.mjs?v=0.5.2';
+import {personal,reviseNote} from './personal.mjs?v=0.5.3';
+import {all,el,get,id,now,params,readError,resolveNoteAnchor,saveError,status} from './ui.mjs?v=0.5.3';
 
 export function mountAnnotations(root,targetId){
   const template=get('[data-annotation-template]',root);

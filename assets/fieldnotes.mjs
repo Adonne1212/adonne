@@ -1,6 +1,6 @@
-import {mountPolicy} from './tutor-panels.mjs?v=0.5.2';
-import {mountLesson} from './lesson-rehearsal.mjs?v=0.5.2';
-import {mountPrior,mountExam} from './evidence-figures.mjs?v=0.5.2';
+import {mountPolicy} from './tutor-panels.mjs?v=0.5.3';
+import {mountLesson} from './lesson-rehearsal.mjs?v=0.5.3';
+import {mountPrior,mountExam} from './evidence-figures.mjs?v=0.5.3';
 // Two records, oldest on the left. The optional three earlier records are zeros.
 export function recentSuccess(d, coldStart = false) {
   const weights = Array.from({length:coldStart ? 5 : 2}, (_,i)=>d**i);

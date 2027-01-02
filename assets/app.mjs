@@ -1,14 +1,14 @@
-import {mountArchaeology} from './archaeology-ui.mjs?v=0.5.2';
-import {searchCatalog,searchSuggestions} from './search.mjs?v=0.5.2';
-import {allContent,byId,topics} from './catalog.mjs?v=0.5.2';
-import {mountActivity} from './activity-ui.mjs?v=0.5.2';
-import {mountReading} from './reader-ui.mjs?v=0.5.2';
-import {mountAnnotations} from './annotations-ui.mjs?v=0.5.2';
-import {mountNavigationFeedback,mountSourceReturn} from './reading-navigation.mjs?v=0.5.2';
-import {personal} from './personal.mjs?v=0.5.2';
-import {mountExperiment} from './experiment-ui.mjs?v=0.5.2';
-import {notebook,learning,backup} from './records-ui.mjs?v=0.5.2';
-import {get,all,now,id,el,status,list,asset,readError,sectionTitle,saveError,resolveAnchor} from './ui.mjs?v=0.5.2';
+import {mountArchaeology} from './archaeology-ui.mjs?v=0.5.3';
+import {searchCatalog,searchSuggestions} from './search.mjs?v=0.5.3';
+import {allContent,byId,topics} from './catalog.mjs?v=0.5.3';
+import {mountActivity} from './activity-ui.mjs?v=0.5.3';
+import {mountReading} from './reader-ui.mjs?v=0.5.3';
+import {mountAnnotations} from './annotations-ui.mjs?v=0.5.3';
+import {mountNavigationFeedback,mountSourceReturn} from './reading-navigation.mjs?v=0.5.3';
+import {personal} from './personal.mjs?v=0.5.3';
+import {mountExperiment} from './experiment-ui.mjs?v=0.5.3';
+import {notebook,learning,backup} from './records-ui.mjs?v=0.5.3';
+import {get,all,now,id,el,status,list,asset,readError,sectionTitle,saveError,resolveAnchor} from './ui.mjs?v=0.5.3';
 
 function search() {
   const root=get('[data-search]');

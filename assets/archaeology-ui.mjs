@@ -1,5 +1,5 @@
-import {basePath} from './catalog.mjs?v=0.5.2';
-import {moodleScores,bktCounts,emailRounds} from './mechanism-model.mjs?v=0.5.2';
+import {basePath} from './catalog.mjs?v=0.5.3';
+import {moodleScores,bktCounts,emailRounds} from './mechanism-model.mjs?v=0.5.3';
 
 const get=(root,selector)=>root.querySelector(selector);
 const all=(root,selector)=>[...root.querySelectorAll(selector)];

@@ -1,4 +1,4 @@
-import {unfold, tile, tally, turns, response, words, scripts, deliver, compareSets} from './question-model.mjs?v=0.5.2';
+import {unfold, tile, tally, turns, response, words, scripts, deliver, compareSets} from './question-model.mjs?v=0.5.3';
 
 // Models accept only bounded indices. All labels, alternatives and samples are local constants.
 const formats = {

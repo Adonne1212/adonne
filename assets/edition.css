@@ -329,3 +329,14 @@ body:has([data-reading-id]):before{content:'';display:block;position:fixed;left:
 .prose[data-typeface^="song"]>section[data-reading-section]{font-family:var(--serif)}
 @media(max-width:760px){.issue-guide div{grid-template-columns:minmax(0,1fr);justify-content:stretch}}
 @media(max-width:380px){.article-tools button{font-size:.93rem;padding-inline:.3rem}}
+
+.front-letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,6vw,6rem);max-width:70rem;margin:3rem auto 0;padding:2.2rem 0;border-block:1px solid var(--line);color:var(--deep);scroll-margin-top:2rem}
+.front-letter small{color:var(--red);font:600 .95rem/1.5 var(--sans);letter-spacing:.14em}
+.front-letter h2{font:650 clamp(1.45rem,2vw,1.9rem)/1.55 var(--serif);margin:.5rem 0 0;text-wrap:balance}
+.front-letter p{font:450 clamp(1.08rem,1.35vw,1.24rem)/1.95 var(--serif);margin:0}
+.front-letter p+p{margin-top:1em;font-weight:600}
+@media(max-width:760px){
+ .front-letter{grid-template-columns:1fr;gap:1rem;margin-top:1.8rem;padding:1.65rem 0}
+ .front-quote a:before{width:1em;margin-right:.4em}
+ .front-quote a{font-size:clamp(.8rem,3.9vw,.93rem)}
+}
